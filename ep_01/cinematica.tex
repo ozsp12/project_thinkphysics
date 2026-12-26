@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,microtype,lmodern,tikz,hyperref,fancyhdr}
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Think Physics}\fancyhead[R]{Episódio 01}\fancyfoot[C]{\thepage}\renewcommand{\footrulewidth}{0.4pt}\setlength{\headheight}{14pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vb}[1]{\boldsymbol{#1}}
+\newtheorem{theorem}{Teorema}
+\title{Cinemática: vetores, rotações e lançamento oblíquo}
+\author{Osvaldo L. Santos-Pereira\\\small Instituto de Física, UFRJ\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\\\small ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\date{Think Physics --- Episódio 01}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cinemática descreve o movimento independentemente de suas causas. Esta nota apresenta os conceitos de posição, velocidade e aceleração, discute a representação vetorial e as rotações de referenciais cartesianos, deduz as equações do movimento uniforme e uniformemente variado pelo cálculo diferencial e integral e aplica os resultados ao lançamento oblíquo. As passagens sobre simetrias e a geometria dos movimentos são apresentadas como motivação para estudos posteriores. O conteúdo resulta da organização das anotações e da transcrição do primeiro episódio da série Think Physics.
+\end{abstract}
+\noindent\textbf{Vídeo:} \href{https://www.youtube.com/watch?v=551tcEoG5xI}{Think Physics --- Episódio 01}.\par\smallskip
+\noindent\textit{Nota editorial: diagramação provisória, enquanto o template comum da série permanece pendente.}
+\section{Descrição do movimento}
+Consideremos uma partícula cuja posição em um referencial cartesiano é representada por uma função duas vezes diferenciável do tempo, $\vb r:I\subseteq\R\to\R^n$, com $n=1,2$ ou $3$. A imagem dessa função constitui a trajetória. A escolha do tempo real é uma hipótese do modelo clássico, não uma afirmação experimental sobre a natureza última do tempo. A velocidade e a aceleração são definidas por
+\begin{align}
+\vb v(t)&=\frac{\dd\vb r}{\dd t},\label{eq:v}\\
+\vb a(t)&=\frac{\dd\vb v}{\dd t}=\frac{\dd^2\vb r}{\dd t^2}.\label{eq:a}
+\end{align}
+A velocidade possui módulo e direção, enquanto a rapidez é a grandeza escalar $\|\vb v\|$. Em três dimensões, as coordenadas da posição são $(x,y,z)$, e as Eqs.~\eqref{eq:v}--\eqref{eq:a} são aplicadas componente a componente. Uma trajetória é distinta de uma trajetória no espaço de fases, cujas coordenadas, para uma partícula, são tipicamente $(\vb r,\vb p)$ em $\R^{2n}$; a energia, quando definida, é uma função do estado, não necessariamente uma coordenada independente. As unidades SI de posição, velocidade e aceleração são, respectivamente, m, m/s e m/s$^2$.
+\section{Vetores e rotações de referenciais}
+\subsection{Base ortonormal}
+Uma base ortonormal do plano euclidiano é um conjunto ordenado $\{\vb e_1,\vb e_2\}$ de vetores linearmente independentes tais que $\vb e_i\cdot\vb e_j=\delta_{ij}$. Todo vetor pode ser escrito de modo único como $\vb u=u_x\vb e_1+u_y\vb e_2$, e sua norma é dada por
+\begin{equation}\|\vb u\|^2=u_x^2+u_y^2.\label{eq:norma}\end{equation}
+Escolhamos uma nova base obtida pela rotação anti-horária de ângulo $\alpha$ da base inicial:
+\begin{align}
+\vb e'_1&=\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2,\\
+\vb e'_2&=-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2.
+\end{align}
+Seu produto escalar é nulo e ambas as normas são unitárias pela identidade $\sin^2\alpha+\cos^2\alpha=1$. Portanto, a nova base também é ortonormal.
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[scale=1.25,>=stealth]
+\draw[->,thick] (-.3,0)--(3,0) node[right]{$x$};\draw[->,thick] (0,-.3)--(0,2.7) node[above]{$y$};
+\draw[->,thick,dashed] (0,0)--(30:2.7) node[right]{$x'$};\draw[->,thick,dashed] (0,0)--(120:2.3) node[above]{$y'$};
+\draw[->] (0.7,0) arc (0:30:.7) node[midway,right]{$\alpha$};
+\draw[->,very thick] (0,0)--(60:2.2) node[above right]{$\vb u$};
+\end{tikzpicture}\caption{Rotação passiva dos eixos cartesianos: o vetor físico permanece inalterado.}\label{fig:rot}
+\end{figure}
+\subsection{Matriz de rotação}
+A transformação ativa que gira um vetor no sistema fixo é representada por
+\begin{equation}R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}.\label{eq:rot}\end{equation}
+A mudança passiva de componentes para os eixos da Fig.~\ref{fig:rot} é dada por $\vb u'=R(\alpha)^T\vb u$. Com efeito, as componentes são projeções $u'_i=\vb u\cdot\vb e'_i$. Assim, embora as componentes variem, o vetor geométrico e sua norma permanecem os mesmos.
+\begin{theorem}
+Uma matriz real quadrada $Q$ preserva o produto escalar euclidiano se, e somente se, $Q^TQ=I$.
+\end{theorem}
+\begin{proof}
+A igualdade $(Q\vb u)^T(Q\vb v)=\vb u^T\vb v$ para todos os vetores equivale a $\vb u^T(Q^TQ-I)\vb v=0$. Tomando $\vb u$ e $\vb v$ como vetores da base canônica, cada entrada de $Q^TQ-I$ é nula. A implicação inversa segue mediante substituição direta.
+\end{proof}
+Da Eq.~\eqref{eq:rot}, calculamos
+\begin{equation}R^TR=\begin{pmatrix}\cos^2\alpha+\sin^2\alpha&0\\0&\cos^2\alpha+\sin^2\alpha\end{pmatrix}=I,\qquad \det R=1.\end{equation}
+Logo $R^{-1}=R^T=R(-\alpha)$. O grupo ortogonal $O(n)$ contém matrizes com determinante $+1$ ou $-1$; o grupo especial ortogonal $SO(n)$ contém aquelas com determinante $+1$. A condição $\det Q=1$ isoladamente não garante ortogonalidade: $\operatorname{diag}(2,1/2)$ é um contraexemplo. Em três dimensões, rotações em torno dos eixos cartesianos constituem exemplos elementares de elementos de $SO(3)$. Por exemplo, $R_x(\alpha)=\operatorname{diag}(1,R(\alpha))$.
+\subsection{Simetrias e referenciais}
+Na mecânica clássica, a transformação entre referenciais inerciais pode ser expressa como $t'=t+b$, $\vb r'=Q\vb r+\vb u t+\vb c$, com rotação constante $Q\in SO(3)$, translação espacial $\vb c$ e velocidade relativa constante $\vb u$. Segue que $\vb a'=Q\vb a$. O grupo de Galileu próprio possui dez parâmetros contínuos: três rotações, três boosts, três translações espaciais e uma temporal. A relatividade restrita, em contraste, preserva o intervalo de Minkowski $\dd s^2=-c^2\dd t^2+\dd x^2+\dd y^2+\dd z^2$. O grupo de Lorentz possui seis parâmetros contínuos; ao adicionar as quatro translações espaço-temporais, obtém-se o grupo de Poincaré, com dez. A referência geométrica para a discussão clássica é Arnold~\cite{arnold}. A igualdade de número de parâmetros não implica supersimetria.
+\section{Equações cinemáticas deduzidas por cálculo}
+Tomemos $t_0=0$, $x(0)=x_0$ e $v(0)=v_0$. O caso unidimensional é a forma mais simples de observar a estrutura das Eqs.~\eqref{eq:v}--\eqref{eq:a}.
+\subsection{Movimento uniforme}
+Para $v$ constante, $\dd x=v\,\dd t$. Integrando dos valores iniciais aos finais,
+\begin{equation}\int_{x_0}^{x(t)}\dd x'=v\int_0^t\dd t',\qquad x(t)=x_0+vt.\label{eq:mu}\end{equation}
+\subsection{Movimento uniformemente variado}
+Se $a$ é constante, a Eq.~\eqref{eq:a} implica
+\begin{align}
+\int_{v_0}^{v(t)}\dd v'&=\int_0^t a\,\dd t',\\
+v(t)&=v_0+at.\label{eq:vel}
+\end{align}
+Substituímos a Eq.~\eqref{eq:vel} na definição da velocidade, obtendo
+\begin{align}
+\int_{x_0}^{x(t)}\dd x'&=\int_0^t(v_0+at')\,\dd t',\\
+x(t)&=x_0+v_0t+\frac12at^2.\label{eq:pos}
+\end{align}
+Para eliminar explicitamente a dependência temporal, multiplicamos a equação da aceleração por $v$ e utilizamos a regra da cadeia:
+\begin{equation}\frac{\dd}{\dd t}\left(\frac{v^2}{2}\right)=v\frac{\dd v}{\dd t}=a\frac{\dd x}{\dd t}.\end{equation}
+A integração no tempo é válida inclusive durante uma inversão do movimento e resulta na equação de Torricelli,
+\begin{equation}v^2=v_0^2+2a(x-x_0).\label{eq:torricelli}\end{equation}
+As Eqs.~\eqref{eq:vel}, \eqref{eq:pos} e \eqref{eq:torricelli} são relações complementares na descrição da evolução sob aceleração constante. A Eq.~\eqref{eq:mu} corresponde ao limite $a=0$. A apresentação convencional da cinemática encontra-se em \cite{openstax}.
+\subsection{Generalização vetorial}
+Com aceleração vetorial constante, as mesmas integrações conduzidas componente a componente fornecem
+\begin{align}
+\vb v(t)&=\vb v_0+\vb a t,\\
+\vb r(t)&=\vb r_0+\vb v_0t+\frac12\vb a t^2,\\
+\|\vb v(t)\|^2&=\|\vb v_0\|^2+2\vb a\cdot(\vb r(t)-\vb r_0).
+\end{align}
+Além de eliminar a necessidade de memorizar fórmulas distintas para cada eixo, esta forma permite estudar o lançamento de projéteis diretamente.
+\section{Lançamento oblíquo}
+Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, $\vb a=-g\vb e_y$, com $g>0$. Portanto,
+\begin{align}
+x(t)&=x_0+v_0\cos\theta\,t,\label{eq:px}\\
+y(t)&=h+v_0\sin\theta\,t-\frac12gt^2,\label{eq:py}\\
+v_x(t)&=v_0\cos\theta,\\
+v_y(t)&=v_0\sin\theta-gt.
+\end{align}
+Para $v_0\cos\theta\neq0$, isolamos o tempo na Eq.~\eqref{eq:px} e substituímos na Eq.~\eqref{eq:py}, obtendo
+\begin{equation}y(x)=h+(x-x_0)\tan\theta-\frac{g(x-x_0)^2}{2v_0^2\cos^2\theta}.\label{eq:traj}\end{equation}
+A trajetória é parabólica. O caso de lançamento vertical deve ser tratado diretamente pela Eq.~\eqref{eq:py}.
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[>=stealth,scale=1.15]
+\draw[->] (-.25,0)--(6.6,0) node[right]{$x$};\draw[->] (0,-.2)--(0,3) node[above]{$y$};
+\draw[thick,domain=0:6,samples=80] plot (\x,{1.0+0.82*\x-0.1644444444*\x*\x});
+\draw[dashed] (0,1)--(0,0) node[midway,left]{$h$};
+\draw[->,thick] (0,1)--(1.2,1.984) node[above right]{$\vb v_0$};\draw[dotted] (0,1)--(1.5,1);
+\draw (0.55,1) arc(0:39.35:.55) node[right]{$\theta$};
+\draw[dashed] (2.493,2.022)--(2.493,0) node[below]{$x_{\max}$};
+\draw[->,thick] (2.493,2.022)--(3.5,2.022) node[above]{$\vb v$};
+\draw[->] (4.3,2.6)--(4.3,1.9) node[right]{$\vb g$};
+\end{tikzpicture}\caption{Trajetória ideal de um projétil lançado de altura $h$; no vértice, apenas a componente vertical da velocidade se anula.}\label{fig:proj}
+\end{figure}
+\subsection{Tempo de voo e alcance}
+Se o lançamento ocorre com $h\geq0$ e o projétil chega ao chão em $y=0$, a Eq.~\eqref{eq:py} é quadrática em $t$. A raiz não negativa correspondente ao impacto é
+\begin{equation}t_f=\frac{v_0\sin\theta+\sqrt{v_0^2\sin^2\theta+2gh}}{g}.\label{eq:tempo}\end{equation}
+O deslocamento horizontal é $D=v_0\cos\theta\,t_f$. Para lançamento e retorno à mesma altura, com componente vertical inicial positiva, $t_f=2v_0\sin\theta/g$ e $D=v_0^2\sin(2\theta)/g$. Para $v_0$ fixo e sem obstáculos, o alcance máximo nesse caso ocorre em $\theta=\pi/4$. Este último resultado explicita uma consequência do modelo, complementar à gravação.
+\subsection{Altura máxima e problema inverso}
+Quando $v_0\sin\theta>0$, o vértice é determinado pela condição $v_y(t_m)=0$, isto é,
+\begin{align}
+t_m&=\frac{v_0\sin\theta}{g},\\
+y_{\max}&=h+\frac{v_0^2\sin^2\theta}{2g}.\label{eq:altura}
+\end{align}
+Se a subida desejada é $H=y_{\max}-h$, a componente vertical inicial necessária é $v_{0y}=\sqrt{2gH}$. Se também desejamos atingir um ponto horizontal específico $x_*$ no vértice, devemos impor $x(t_m)=x_*$, além da condição de altura. Nesse caso, $v_{0x}=g(x_*-x_0)/v_{0y}$. Fixar somente a altura não determina o ângulo e a rapidez simultaneamente. Observe ainda que no vértice $v_y=0$, mas em um lançamento oblíquo a velocidade horizontal geralmente não é nula.
+\section{Síntese e observações sobre a gravação}
+A descrição cinemática é construída a partir das definições diferenciais de posição, velocidade e aceleração; as equações de aceleração constante são consequências dessas definições e de condições iniciais. A geometria do referencial é tratada separadamente da evolução física. Na exposição original, a passagem sobre grupos é introdutória; a classificação precisa das transformações de Galileu, Lorentz e Poincaré, a distinção ativa/passiva e a condição algébrica de ortogonalidade foram explicitadas nesta revisão. No lançamento oblíquo, fixamos o ângulo a partir da horizontal, corrigimos a decomposição vertical e distinguimos a velocidade vertical nula da velocidade total no vértice. A dedução do alcance máximo e a condição horizontal do problema inverso são complementos ao episódio.
+
+Para continuar, considere uma partícula lançada de altura $h$ e explore os limites $h\to0$ e $\theta\to0$ da Eq.~\eqref{eq:tempo}. A dinâmica newtoniana, o centro de massa, as leis de conservação e o problema da cunha, discutidos na pauta preparatória, não foram desenvolvidos na gravação e ficam reservados para uma continuação.
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+\end{document}

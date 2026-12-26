@@ -1,0 +1,34 @@
+TÍTULO
+Cinemática do zero: vetores, rotações e lançamento oblíquo | Think Physics #01
+
+DESCRIÇÃO
+Neste primeiro episódio do Think Physics, exploramos a cinemática partindo das definições de posição, velocidade e aceleração até a dedução das equações do movimento por meio do cálculo diferencial e integral.
+
+A discussão passa pela representação vetorial do movimento, mudanças de base, matrizes de rotação, ortogonalidade e simetrias do espaço-tempo. Na sequência, investigamos o movimento uniforme, o movimento uniformemente variado, a equação de Torricelli e o lançamento oblíquo.
+
+O objetivo é compreender como deduzir as equações físicas e interpretar suas hipóteses, em vez de simplesmente memorizá-las.
+
+CAPÍTULOS
+00:00 Introdução ao Think Physics
+00:43 Posição, velocidade e aceleração
+04:20 Grupos de Galileu, Lorentz e Poincaré
+07:04 Vetores, bases e representações matriciais
+11:02 Transformações de referenciais
+18:03 Construção da matriz de rotação
+27:28 Matrizes ortogonais e determinantes
+36:28 Cinemática utilizando cálculo
+40:07 Movimento uniformemente variado
+44:00 Dedução da equação de Torricelli
+45:54 Equações cinemáticas
+57:14 Lançamento oblíquo
+59:25 Lançamento a partir de uma altura
+1:04:03 Altura máxima e condições de contorno
+1:07:23 Recomendações de estudo
+
+Episódio:
+https://www.youtube.com/watch?v=551tcEoG5xI
+
+Nota de aula e materiais:
+https://github.com/ozsp12/project_thinkphysics/tree/main/ep_01
+
+Por Osvaldo L. Santos-Pereira, PhD em Física.
