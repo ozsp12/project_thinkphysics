@@ -3,7 +3,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{geometry,microtype,lmodern,tikz,hyperref,fancyhdr}
+\usepackage{geometry,microtype,lmodern,tikz,hyperref,fancyhdr,etoolbox}
+% Bibliografia como seção numerada, com os itens na ordem de citação.
+\patchcmd{\thebibliography}{\section*{\refname}}{\section{\refname}\label{sec:referencias}}{}{\PackageError{cinematica}{Nao foi possivel numerar a bibliografia}{Verifique a classe do documento.}}
 \usetikzlibrary{arrows.meta,calc}
 \setlength{\textfloatsep}{18pt plus 3pt minus 2pt}
 \setlength{\intextsep}{18pt plus 3pt minus 2pt}
@@ -97,7 +99,7 @@ Os pontos representam derivadas em relação ao tempo. As unidades SI de posiç�
 Um vetor geométrico e suas coordenadas são objetos distintos. As coordenadas são números que dependem da base escolhida; o vetor geométrico é o objeto que esses números representam. Precisamos dessa distinção porque, ao estudar a trajetória de uma partícula, podemos escolher o referencial que torna os cálculos mais simples, sem alterar o movimento físico que pretendemos descrever.
 
 \subsection{Base e componentes de um vetor}
-No plano euclidiano, uma base é um par ordenado de vetores linearmente independentes. Adotemos inicialmente a base cartesiana $\mathcal B=(\vb e_1,\vb e_2)$, na qual $\vb e_1$ e $\vb e_2$ são unitários e mutuamente perpendiculares. Essas propriedades podem ser expressas de forma compacta por $\vb e_i\cdot\vb e_j=\delta_{ij}$. Dizemos, nesse caso, que a base é ortonormal. Todo vetor $\vb u$ pode ser representado por uma combinação linear única dos elementos dessa base:
+No plano euclidiano, uma base é um par ordenado de vetores linearmente independentes. Adotemos inicialmente a base cartesiana $\mathcal B=(\vb e_1,\vb e_2)$, na qual $\vb e_1$ e $\vb e_2$ são unitários e mutuamente perpendiculares. Essas propriedades podem ser expressas de forma compacta por $\vb e_i\cdot\vb e_j=\delta_{ij}$. Dizemos, nesse caso, que a base é ortonormal~\cite{spivak}. Todo vetor $\vb u$ pode ser representado por uma combinação linear única dos elementos dessa base:
 \begin{equation}
 \vb u=u_x\vb e_1+u_y\vb e_2.
 \label{eq:decomp}
@@ -439,7 +441,7 @@ na qual $A$ é um vetor constante do espaço-tempo. As diferenças entre eventos
 
 
 \section{Equações cinemáticas deduzidas por cálculo}
-Tomemos $t_0=0$, $x(0)=x_0$ e $v(0)=v_0$. O caso unidimensional é a forma mais simples de observar a estrutura das Eq.~\eqref{eq:v}.
+Tomemos $t_0=0$, $x(0)=x_0$ e $v(0)=v_0$. O caso unidimensional é a forma mais simples de observar a estrutura da Eq.~\eqref{eq:v}.
 \subsection{Movimento uniforme}
 Para $v$ constante, a definição de velocidade permite escrever $\dd x=v\,\dd t$. Essa igualdade relaciona uma variação infinitesimal da posição ao intervalo de tempo correspondente. Integrando dos valores iniciais aos finais,
 \begin{equation}\int_{x_0}^{x(t)}\dd x'=v\int_0^t\dd t',\qquad x(t)=x_0+vt.\label{eq:mu}\end{equation}
@@ -468,7 +470,7 @@ Com aceleração vetorial constante, as mesmas integrações conduzidas componen
 \end{align}
 Além de eliminar a necessidade de memorizar fórmulas distintas para cada eixo, esta forma permite estudar o lançamento de projéteis diretamente.
 \section{Lançamento oblíquo}
-Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0>0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, com $g>0$. A decomposição da velocidade inicial e da aceleração nos eixos cartesianos é dada por
+Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0>0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, com $g>0$~\cite{openstax}. A decomposição da velocidade inicial e da aceleração nos eixos cartesianos é dada por
 \begin{equation}
 v_{0x}=v_0\cos\theta,\quad v_{0y}=v_0\sin\theta,
 \qquad a_x=0,\quad a_y=-g.
