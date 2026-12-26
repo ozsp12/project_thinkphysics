@@ -47,7 +47,7 @@ repositório para permitir a continuidade entre conversas.
 
 ## Episódios
 
-- [Episódio 1 — Cinemática](ep_01/README.md): vetores, rotações e lançamento oblíquo. [Vídeo](https://www.youtube.com/watch?v=551tcEoG5xI) · [Nota de aula (PDF)](ep_01/cinematica.pdf) · [Fonte LaTeX](ep_01/cinematica.tex).
+- [Episódio 1 — Cinemática](ep_01/README.md): trajetórias, vetores, mudanças de base, rotações, simetrias e lançamento oblíquo. [Vídeo](https://www.youtube.com/watch?v=551tcEoG5xI) · [Nota de aula (PDF)](ep_01/cinematica.pdf) · [Fonte LaTeX](ep_01/cinematica.tex).
 
 ## Ideias para próximos episódios
 

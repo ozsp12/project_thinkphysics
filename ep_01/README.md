@@ -1,6 +1,6 @@
 # Episódio 1 — Cinemática
 
-Descrição do movimento, vetores e mudanças de referenciais. Dedução das equações cinemáticas pelo cálculo diferencial e integral e aplicação ao lançamento oblíquo.
+Descrição do movimento, trajetórias parametrizadas, espaços métricos e normados, produto escalar, mudanças de base e matrizes de rotação. Dedução das equações cinemáticas pelo cálculo diferencial e integral, aplicação ao lançamento oblíquo e discussão das simetrias de Galileu, Lorentz e Poincaré.
 
 **Vídeo:** https://www.youtube.com/watch?v=551tcEoG5xI
 
@@ -13,7 +13,7 @@ Descrição do movimento, vetores e mudanças de referenciais. Dedução das equ
 
 ## Estado editorial
 
-Nota revisada a partir da transcrição e das anotações manuscritas do autor. Layout provisório autorizado pelo autor; o template comum permanece pendente. As correções e ampliações da exposição estão identificadas no texto. Leis de Newton e os problemas de cunha, discutidos durante a preparação, não integram a gravação deste episódio.
+Nota revisada e ampliada a partir da transcrição e das anotações manuscritas do autor: 15 páginas, 84 equações numeradas, cinco figuras e dez referências bibliográficas. Layout provisório autorizado pelo autor; o template comum permanece pendente. As correções e ampliações da exposição estão identificadas no texto. Leis de Newton e os problemas de cunha, discutidos durante a preparação, não integram a gravação deste episódio.
 
 Compilação: `latexmk -pdf cinematica.tex` ou `tectonic -X compile cinematica.tex` na pasta do episódio.
 

@@ -4,6 +4,10 @@
 \usepackage[brazil]{babel}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{geometry,microtype,lmodern,tikz,hyperref,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\setlength{\textfloatsep}{18pt plus 3pt minus 2pt}
+\setlength{\intextsep}{18pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{9pt}
 \geometry{margin=2.5cm}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{Think Physics}\fancyhead[R]{Episódio 01}\fancyfoot[C]{\thepage}\renewcommand{\footrulewidth}{0.4pt}\setlength{\headheight}{14pt}
@@ -13,71 +17,444 @@
 \newtheorem{theorem}{Teorema}
 \title{Cinemática: vetores, rotações e lançamento oblíquo}
 \author{Osvaldo L. Santos-Pereira\\\small Instituto de Física, UFRJ\\\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\\\small ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
-\date{Think Physics --- Episódio 01}
+\date{Think Physics: Episódio 01}
 \begin{document}
 \maketitle
 \begin{abstract}
 A cinemática descreve o movimento independentemente de suas causas. Esta nota apresenta os conceitos de posição, velocidade e aceleração, discute a representação vetorial e as rotações de referenciais cartesianos, deduz as equações do movimento uniforme e uniformemente variado pelo cálculo diferencial e integral e aplica os resultados ao lançamento oblíquo. As passagens sobre simetrias e a geometria dos movimentos são apresentadas como motivação para estudos posteriores. O conteúdo resulta da organização das anotações e da transcrição do primeiro episódio da série Think Physics.
 \end{abstract}
-\noindent\textbf{Vídeo:} \href{https://www.youtube.com/watch?v=551tcEoG5xI}{Think Physics --- Episódio 01}.\par\smallskip
+\noindent\textbf{Vídeo:} \href{https://www.youtube.com/watch?v=551tcEoG5xI}{Think Physics: Episódio 01}.\par\smallskip
 \noindent\textit{Nota editorial: diagramação provisória, enquanto o template comum da série permanece pendente.}
+\section{Introdução}
+A mecânica clássica constitui uma das primeiras construções sistemáticas da física matemática. Seu problema central é determinar o movimento dos corpos a partir de condições iniciais e das interações a que estão submetidos. A cinemática ocupa uma posição preliminar nessa construção: descreve a evolução geométrica do movimento sem identificar suas causas. A dinâmica, por sua vez, relaciona essa evolução às forças e às propriedades físicas do sistema. Uma mesma curva pode ser produzida por diferentes mecanismos físicos.
+
+A formulação newtoniana tem como marco histórico os \textit{Principia}, publicados em 1687 por Isaac Newton~\cite{newton}. Na notação moderna, a segunda lei, para uma partícula de massa constante em um referencial inercial, relaciona a força resultante à aceleração. A formulação analítica de Lagrange, sistematizada em 1788~\cite{lagrange}, reorganiza o problema mediante coordenadas generalizadas e princípios variacionais. Em sistemas mecânicos usuais com potencial independente das velocidades, pode-se adotar a lagrangiana $L=T-V$, sendo $T$ a energia cinética e $V$ a energia potencial. As equações de Euler e Lagrange permitem obter as equações de movimento, frequentemente sem determinar explicitamente as forças de vínculo. A cinemática estudada nesta nota é necessária em ambas as formulações: antes de discutir forças ou energia, precisamos definir posição, velocidade, aceleração e as transformações entre referenciais.
+
+Para uma primeira leitura, recomenda-se \textit{University Physics}~\cite{openstax}. Para um tratamento mais avançado das leis de conservação, dos vínculos e da mecânica analítica, Goldstein, Poole e Safko~\cite{goldstein} constituem uma referência clássica; Arnold~\cite{arnold} apresenta a mecânica sob a perspectiva geométrica, com especial atenção às simetrias e ao espaço de fases. Para aprofundar o cálculo em várias variáveis e os fundamentos geométricos, consulte Spivak~\cite{spivak}. A nota prepara esses desenvolvimentos, até o estudo de um projétil.
+
 \section{Descrição do movimento}
-Consideremos uma partícula cuja posição em um referencial cartesiano é representada por uma função duas vezes diferenciável do tempo, $\vb r:I\subseteq\R\to\R^n$, com $n=1,2$ ou $3$. A imagem dessa função constitui a trajetória. A escolha do tempo real é uma hipótese do modelo clássico, não uma afirmação experimental sobre a natureza última do tempo. A velocidade e a aceleração são definidas por
-\begin{align}
-\vb v(t)&=\frac{\dd\vb r}{\dd t},\label{eq:v}\\
-\vb a(t)&=\frac{\dd\vb v}{\dd t}=\frac{\dd^2\vb r}{\dd t^2}.\label{eq:a}
-\end{align}
-A velocidade possui módulo e direção, enquanto a rapidez é a grandeza escalar $\|\vb v\|$. Em três dimensões, as coordenadas da posição são $(x,y,z)$, e as Eqs.~\eqref{eq:v}--\eqref{eq:a} são aplicadas componente a componente. Uma trajetória é distinta de uma trajetória no espaço de fases, cujas coordenadas, para uma partícula, são tipicamente $(\vb r,\vb p)$ em $\R^{2n}$; a energia, quando definida, é uma função do estado, não necessariamente uma coordenada independente. As unidades SI de posição, velocidade e aceleração são, respectivamente, m, m/s e m/s$^2$.
-\section{Vetores e rotações de referenciais}
-\subsection{Base ortonormal}
-Uma base ortonormal do plano euclidiano é um conjunto ordenado $\{\vb e_1,\vb e_2\}$ de vetores linearmente independentes tais que $\vb e_i\cdot\vb e_j=\delta_{ij}$. Todo vetor pode ser escrito de modo único como $\vb u=u_x\vb e_1+u_y\vb e_2$, e sua norma é dada por
-\begin{equation}\|\vb u\|^2=u_x^2+u_y^2.\label{eq:norma}\end{equation}
-Escolhamos uma nova base obtida pela rotação anti-horária de ângulo $\alpha$ da base inicial:
-\begin{align}
-\vb e'_1&=\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2,\\
-\vb e'_2&=-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2.
-\end{align}
-Seu produto escalar é nulo e ambas as normas são unitárias pela identidade $\sin^2\alpha+\cos^2\alpha=1$. Portanto, a nova base também é ortonormal.
-\begin{figure}[htb]\centering
-\begin{tikzpicture}[scale=1.25,>=stealth]
-\draw[->,thick] (-.3,0)--(3,0) node[right]{$x$};\draw[->,thick] (0,-.3)--(0,2.7) node[above]{$y$};
-\draw[->,thick,dashed] (0,0)--(30:2.7) node[right]{$x'$};\draw[->,thick,dashed] (0,0)--(120:2.3) node[above]{$y'$};
-\draw[->] (0.7,0) arc (0:30:.7) node[midway,right]{$\alpha$};
-\draw[->,very thick] (0,0)--(60:2.2) node[above right]{$\vb u$};
-\end{tikzpicture}\caption{Rotação passiva dos eixos cartesianos: o vetor físico permanece inalterado.}\label{fig:rot}
+Consideremos uma partícula cuja posição em um referencial cartesiano seja representada por uma função duas vezes diferenciável do tempo. Em uma, duas ou três dimensões, podemos escrever a trajetória parametrizada como
+\begin{equation}
+\vb r:I\subseteq\R\longrightarrow\R^n,\qquad t\longmapsto \vb r(t),\qquad n=1,2,3.
+\label{eq:param}
+\end{equation}
+O parâmetro $t$ é o tempo; a imagem dessa aplicação é a curva geométrica descrita pela partícula. A parametrização contém mais informação que a curva, pois estabelece em que instante cada posição é ocupada. Duas partículas podem percorrer uma mesma curva com velocidades diferentes, por exemplo.
+
+A velocidade mede a taxa instantânea de variação da posição, enquanto a aceleração mede a taxa de variação da velocidade. Reunimos as duas definições fundamentais em uma linha:
+\begin{equation}
+\vb v(t)=\frac{\dd\vb r}{\dd t},\qquad
+\vb a(t)=\frac{\dd\vb v}{\dd t}=\frac{\dd^2\vb r}{\dd t^2}.
+\label{eq:v}
+\end{equation}
+A velocidade, quando não nula, é tangente à trajetória e orientada no sentido do movimento; a rapidez é o seu módulo. A aceleração pode modificar tanto a rapidez quanto a direção da velocidade. Um movimento circular uniforme, por exemplo, possui rapidez constante, mas aceleração não nula.
+
+No plano e no espaço tridimensional, respectivamente, uma escolha de parametrizações possíveis é
+\begin{equation}
+\vb r_2(t)=(t,t^2),\qquad \vb r_3(t)=(\cos t,\sin t,t).
+\label{eq:curvas}
+\end{equation}
+Nesses exemplos, escritos em unidades normalizadas, a primeira trajetória é parabólica, enquanto a segunda descreve uma hélice de raio unitário. Em cada instante, as derivadas das coordenadas fornecem as componentes da velocidade, como ilustra a Fig.~\ref{fig:curvas}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.88]
+\begin{scope}[shift={(0,0)}]
+\draw[->] (-.35,0)--(4,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,3.6) node[above]{$y$};
+\draw[thick,domain=.15:2.55,samples=60] plot (\x,{.42*\x*\x});
+\coordinate (P) at (1.65,1.14345);
+\fill (P) circle(2pt) node[above left=3pt]{$\vb r_2(t)$};
+\draw[->,thick] (P)--++(.83,1.15) node[above right]{$\vb v$};
+\draw[dotted] (P)--(1.65,0);
+\draw[dotted] (P)--(0,1.14345);
+\node at (1.8,-.92) { (a) Curva plana};
+\end{scope}
+\begin{scope}[shift={(7.7,.25)},x={(-.72cm,-.32cm)},y={(.88cm,-.12cm)},z={(0cm,1.05cm)}]
+\draw[->] (0,0,0)--(2.0,0,0) node[below left]{$x$};
+\draw[->] (0,0,0)--(0,2.15,0) node[right]{$y$};
+\draw[->] (0,0,0)--(0,0,3.55) node[above]{$z$};
+\draw[dotted] (0,0,0)--(0,0,3.1);
+\draw[thick,domain=0:720,samples=130,variable=\t] plot ({cos(\t)},{sin(\t)},{\t/240});
+\coordinate (H) at (0,1,1.875);
+\fill (H) circle(2pt) node[right=6pt]{$\vb r_3(t)$};
+\draw[->,thick] (H)--(-.65,1,2.2) node[above right]{$\vb v$};
+\node at (0,0,-1.3) {(b) Hélice espacial};
+\end{scope}
+\end{tikzpicture}
+\caption{Exemplos de trajetórias parametrizadas no plano e no espaço. A velocidade é tangente à curva em cada ponto regular. Os desenhos são esquemáticos, com escalas gráficas próprias.}
+\label{fig:curvas}
 \end{figure}
-\subsection{Matriz de rotação}
-A transformação ativa que gira um vetor no sistema fixo é representada por
-\begin{equation}R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}.\label{eq:rot}\end{equation}
-A mudança passiva de componentes para os eixos da Fig.~\ref{fig:rot} é dada por $\vb u'=R(\alpha)^T\vb u$. Com efeito, as componentes são projeções $u'_i=\vb u\cdot\vb e'_i$. Assim, embora as componentes variem, o vetor geométrico e sua norma permanecem os mesmos.
+Em três dimensões, as coordenadas cartesianas fornecem diretamente
+\begin{equation}
+\vb r(t)=\begin{pmatrix}x(t)\\y(t)\\z(t)\end{pmatrix},\quad
+\vb v(t)=\begin{pmatrix}\dot x(t)\\\dot y(t)\\\dot z(t)\end{pmatrix},\quad
+\vb a(t)=\begin{pmatrix}\ddot x(t)\\\ddot y(t)\\\ddot z(t)\end{pmatrix}.
+\end{equation}
+Os pontos representam derivadas em relação ao tempo. As unidades SI de posição, velocidade e aceleração são, respectivamente, m, m/s e m/s$^2$. A curva no espaço físico deve ser distinguida de uma trajetória no espaço de fases, cujas coordenadas, para uma partícula, são tipicamente $(\vb r,\vb p)$ em $\R^{2n}$. A energia, quando definida, é uma função desse estado, não necessariamente uma coordenada independente~\cite{arnold}.
+
+
+\section{Vetores e rotações de referenciais}
+Um vetor geométrico e suas coordenadas são objetos distintos. As coordenadas são números que dependem da base escolhida; o vetor geométrico é o objeto que esses números representam. Precisamos dessa distinção porque, ao estudar a trajetória de uma partícula, podemos escolher o referencial que torna os cálculos mais simples, sem alterar o movimento físico que pretendemos descrever.
+
+\subsection{Base e componentes de um vetor}
+No plano euclidiano, uma base é um par ordenado de vetores linearmente independentes. Adotemos inicialmente a base cartesiana $\mathcal B=(\vb e_1,\vb e_2)$, na qual $\vb e_1$ e $\vb e_2$ são unitários e mutuamente perpendiculares. Essas propriedades podem ser expressas de forma compacta por $\vb e_i\cdot\vb e_j=\delta_{ij}$. Dizemos, nesse caso, que a base é ortonormal. Todo vetor $\vb u$ pode ser representado por uma combinação linear única dos elementos dessa base:
+\begin{equation}
+\vb u=u_x\vb e_1+u_y\vb e_2.
+\label{eq:decomp}
+\end{equation}
+Os números $u_x$ e $u_y$ são as componentes do vetor em relação aos eixos cartesianos. Para encontrá-los, fazemos o produto escalar da Eq.~\eqref{eq:decomp} com cada um dos vetores da base. Como $\vb e_1\cdot\vb e_2=0$ e $\vb e_i\cdot\vb e_i=1$, obtemos
+\begin{equation}
+u_x=\vb u\cdot\vb e_1,\qquad u_y=\vb u\cdot\vb e_2.
+\label{eq:projecao}
+\end{equation}
+Assim, as componentes são precisamente as projeções escalares do vetor sobre os eixos. O produto escalar de $\vb u$ consigo mesmo também permite calcular sua norma. Substituindo a decomposição da Eq.~\eqref{eq:decomp} e utilizando a ortonormalidade, os termos cruzados se anulam, resultando em
+\begin{equation}
+\|\vb u\|^2=\vb u\cdot\vb u=u_x^2+u_y^2.
+\label{eq:norma}
+\end{equation}
+A representação matricial de um vetor relativamente a $\mathcal B$ é a coluna $[\vb u]_{\mathcal B}=(u_x,u_y)^T$. Essa coluna não é o próprio vetor geométrico; é a sua representação numérica em uma base específica. Essa notação será útil para evitar ambiguidades quando introduzirmos uma segunda base.
+
+\paragraph{Distância, norma e produto escalar.}
+Essas três estruturas matemáticas desempenham funções físicas distintas. Um espaço métrico é um conjunto de pontos $X$ munido de uma função distância $d$ que associa a cada par de pontos um número real não negativo. A distância é nula somente quando os pontos coincidem, não depende da ordem dos pontos e satisfaz a desigualdade triangular: passar por um ponto intermediário não torna o caminho menor que a distância direta.
+
+Um espaço normado é um espaço vetorial $V$ munido de uma norma, que atribui um comprimento a cada vetor. O comprimento é não negativo e só se anula para o vetor nulo. A norma deve respeitar a multiplicação por escalares e a desigualdade triangular:
+\begin{equation}
+\|\lambda\vb u\|=|\lambda|\,\|\vb u\|,\qquad
+\|\vb u+\vb v\|\leq\|\vb u\|+\|\vb v\|.
+\end{equation}
+A norma permite medir a distância entre dois vetores pela diferença de suas posições:
+\begin{equation}
+d(\vb u,\vb v)=\|\vb u-\vb v\|.
+\end{equation}
+Um espaço vetorial real munido de produto escalar oferece uma estrutura adicional: uma operação simétrica, linear em cada argumento e positiva definida, que permite calcular ângulos e projeções. A positividade significa que $\langle\vb u,\vb u\rangle>0$ para todo vetor não nulo. A norma e o ângulo entre vetores não nulos podem então ser definidos por
+\begin{equation}
+\|\vb u\|=\sqrt{\langle\vb u,\vb u\rangle},\qquad
+\cos\theta=\frac{\langle\vb u,\vb v\rangle}{\|\vb u\|\,\|\vb v\|}.
+\end{equation}
+Portanto, um produto escalar induz uma norma, e uma norma induz uma métrica; as implicações inversas não valem em geral. Em $\R^n$ com o produto escalar euclidiano, as três estruturas correspondem à geometria usual de comprimentos, distâncias e ângulos. Em física, a operação de produto escalar também pode ser definida sobre funções. Por exemplo, para funções reais contínuas no intervalo $[0,2\pi]$, o produto escalar integral
+\begin{equation}
+\langle f,g\rangle=\int_0^{2\pi}f(x)g(x)\,\dd x
+\end{equation}
+permite falar de ortogonalidade entre funções. Aplicando-o a seno e cosseno, encontramos
+\begin{equation}
+\langle\sin,\cos\rangle=\int_0^{2\pi}\sin x\cos x\,\dd x=0.
+\end{equation}
+Esse exemplo, mencionado no episódio, antecipa a linguagem utilizada em séries de Fourier e na mecânica quântica. Uma discussão mais sistemática das estruturas euclidianas e da análise em várias variáveis pode ser encontrada em Spivak~\cite{spivak}.
+
+\subsection{Construção geométrica da nova base}
+Na base canônica de $\R^2$, os versores que definem os eixos cartesianos têm uma representação matricial particularmente simples:
+\begin{equation}
+[\vb e_1]_{\mathcal B}=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+[\vb e_2]_{\mathcal B}=\begin{pmatrix}0\\1\end{pmatrix}.
+\label{eq:canon}
+\end{equation}
+O primeiro vetor possui somente componente horizontal, e o segundo, somente componente vertical. Ambos têm norma unitária. Além disso, são linearmente independentes: a equação $A\vb e_1+B\vb e_2=\vb 0$ implica $A=B=0$.
+
+Escolhamos um novo sistema cartesiano com a mesma origem, cujos eixos foram girados de um ângulo $\alpha$ no sentido anti-horário em relação ao sistema original. A nova base será $\mathcal B'=(\vb e'_1,\vb e'_2)$, conforme a Fig.~\ref{fig:rot}. Nosso objetivo é determinar as componentes desses novos versores em termos dos antigos.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+\draw[->,thick] (-1.8,0)--(3.7,0) node[right]{$x$};
+\draw[->,thick] (0,-.5)--(0,3.1) node[above]{$y$};
+\draw[->,dashed] (0,0)--(30:3.8) node[right]{$x'$};
+\draw[->,dashed] (0,0)--(120:2.9) node[above left]{$y'$};
+\draw[->,thick] (0,0)--(1,0) node[below=3pt]{$\vb e_1$};
+\draw[->,thick] (0,0)--(0,1);\node[left=2pt] at (0,1.32) {$\vb e_2$};
+\draw[->,very thick] (0,0)--(30:1) node[above right=4pt]{$\vb e'_1$};
+\draw[->,very thick] (0,0)--(120:1) node[left=5pt]{$\vb e'_2$};
+\draw[->] (2.35,0) arc (0:30:2.35) node[midway,right=3pt]{$\alpha$};
+\draw[->,very thick] (0,0)--(60:2.4) node[above right]{$\vb u$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\caption{Dois sistemas cartesianos com a mesma origem. A base $\mathcal B'$ é obtida por uma rotação anti-horária de ângulo $\alpha$ da base $\mathcal B$. O vetor $\vb u$ pode ser representado em qualquer uma delas.}
+\label{fig:rot}
+\end{figure}
+
+Sigamos a construção geométrica da gravação. Inicialmente, tomemos dois vetores de mesmo comprimento $\rho>0$, orientados ao longo dos novos eixos, sem exigir ainda que sejam unitários. Como a rotação é rígida, o ângulo entre esses vetores é $\pi/2$. A Fig.~\ref{fig:projbase} explicita suas projeções.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=1.08]
+\begin{scope}
+\draw[->] (-.35,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,2.5) node[above]{$y$};
+\coordinate (A) at (30:3);
+\draw[->,very thick] (0,0)--(A) node[above right]{$\vb w_1$};
+\draw[dashed] (A)--(2.598,0) node[below]{$\rho\cos\alpha$};
+\draw[dashed] (A)--(0,1.5) node[left]{$\rho\sin\alpha$};
+\draw[->] (.7,0) arc (0:30:.7) node[right=2pt]{$\alpha$};
+\node at (1.5,-.85) {(a) Primeiro eixo};
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\draw[->] (-2.6,0)--(.95,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,3.35) node[above]{$y$};
+\coordinate (B) at (120:3);
+\draw[->,very thick] (0,0)--(B) node[above left]{$\vb w_2$};
+\draw[dashed] (B)--(-1.5,0) node[below]{$-\rho\sin\alpha$};
+\draw[dashed] (B)--(0,2.598) node[right]{$\rho\cos\alpha$};
+\draw[->] (0,.86) arc(90:120:.86) node[above left=2pt]{$\alpha$};
+\node at (-.85,-.85) {(b) Segundo eixo};
+\end{scope}
+\end{tikzpicture}
+\caption{Projeções dos vetores de comprimento $\rho$ nos eixos originais. Para $0<\alpha<\pi/2$, o segundo vetor está no segundo quadrante e sua componente horizontal é negativa.}
+\label{fig:projbase}
+\end{figure}
+
+O primeiro vetor forma um ângulo $\alpha$ com o eixo horizontal. Pelo triângulo retângulo, sua projeção horizontal é $\rho\cos\alpha$ e a vertical é $\rho\sin\alpha$. Consequentemente,
+\begin{equation}
+\vb w_1=\rho\cos\alpha\,\vb e_1+\rho\sin\alpha\,\vb e_2.
+\end{equation}
+Já o segundo vetor forma um ângulo $\alpha+\pi/2$ com o eixo horizontal positivo. As identidades trigonométricas fornecem
+\begin{equation}
+\cos(\alpha+\pi/2)=-\sin\alpha,\qquad
+\sin(\alpha+\pi/2)=\cos\alpha.
+\end{equation}
+Assim, a componente horizontal do segundo vetor tem sinal negativo:
+\begin{equation}
+\vb w_2=-\rho\sin\alpha\,\vb e_1+\rho\cos\alpha\,\vb e_2.
+\end{equation}
+Como os vetores devem ser versores, dividimos cada um pelo seu comprimento $\rho$. As expressões normalizadas são
+\begin{equation}
+\vb e'_1=\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2,
+\label{eq:e1rot}
+\end{equation}
+\begin{equation}
+\vb e'_2=-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2.
+\label{eq:e2rot}
+\end{equation}
+Devemos verificar se esses vetores realmente constituem uma base ortonormal. Começamos calculando as normas por meio da identidade trigonométrica fundamental:
+\begin{equation}
+\|\vb e'_1\|^2=\|\vb e'_2\|^2=\cos^2\alpha+\sin^2\alpha=1.
+\end{equation}
+Em seguida, calculamos o produto escalar dos dois vetores:
+\begin{equation}
+\vb e'_1\cdot\vb e'_2=-\cos\alpha\sin\alpha+\sin\alpha\cos\alpha=0.
+\end{equation}
+Resta verificar a independência linear, seguindo a linha de raciocínio do episódio. Consideramos uma combinação linear nula dos novos versores,
+\begin{equation}
+A\vb e'_1+B\vb e'_2=\vb 0.
+\end{equation}
+Substituindo as Eqs.~\eqref{eq:e1rot} e \eqref{eq:e2rot} e igualando a zero os coeficientes em relação à base original, obtemos
+\begin{equation}
+\begin{cases}
+A\cos\alpha-B\sin\alpha=0,\\
+A\sin\alpha+B\cos\alpha=0.
+\end{cases}
+\label{eq:sistema}
+\end{equation}
+Multiplicando a primeira equação por $\cos\alpha$ e a segunda por $\sin\alpha$ e somando, encontramos $A(\cos^2\alpha+\sin^2\alpha)=0$, ou seja, $A=0$. De modo análogo, multiplicamos a primeira por $-\sin\alpha$ e a segunda por $\cos\alpha$ e somamos para obter $B=0$. Portanto, a única solução do sistema é a trivial, qualquer que seja $\alpha$. A demonstração não exige dividir por seno ou cosseno e continua válida quando alguma dessas funções é nula. Verificamos, assim, que a nova base é linearmente independente, possui vetores unitários e é ortogonal.
+
+
+\subsection{Matriz de rotação construída a partir da base}
+Introduzimos agora a transformação linear ativa $\mathcal R_\alpha$, que gira cada vetor geométrico pelo ângulo $\alpha$, mantendo fixo o sistema de coordenadas original. Sua ação sobre os elementos da base é determinada pela construção anterior:
+\begin{equation}
+\mathcal R_\alpha\vb e_1=\vb e'_1,\qquad
+\mathcal R_\alpha\vb e_2=\vb e'_2.
+\end{equation}
+Em notação matricial, as Eqs.~\eqref{eq:e1rot} e \eqref{eq:e2rot} dizem que as imagens dos vetores canônicos possuem componentes
+\begin{equation}
+[\vb e'_1]_{\mathcal B}=\begin{pmatrix}\cos\alpha\\\sin\alpha\end{pmatrix},\qquad
+[\vb e'_2]_{\mathcal B}=\begin{pmatrix}-\sin\alpha\\\cos\alpha\end{pmatrix}.
+\end{equation}
+A questão agora é como obter o vetor girado a partir de um vetor arbitrário, cujas componentes iniciais são $u_x$ e $u_y$. Como a transformação é linear, podemos aplicá-la separadamente aos termos da decomposição da Eq.~\eqref{eq:decomp}. Os coeficientes escalares são mantidos, enquanto os elementos da base são transformados:
+\begin{equation}
+\mathcal R_\alpha\vb u=u_x\mathcal R_\alpha\vb e_1+u_y\mathcal R_\alpha\vb e_2.
+\label{eq:linrot}
+\end{equation}
+Para calcular cada componente do vetor resultante, substituímos as expressões dos novos versores na Eq.~\eqref{eq:linrot}. Nesse estágio, os termos ainda estão agrupados conforme o vetor de base que foi girado:
+\begin{equation}
+\begin{aligned}
+\mathcal R_\alpha\vb u={}&u_x(\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2)\\
+&+u_y(-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2).
+\end{aligned}
+\end{equation}
+Abrimos os parênteses e reunimos os termos que multiplicam o versor horizontal $\vb e_1$, fazendo o mesmo para o versor vertical $\vb e_2$. A decomposição em relação à base original assume a forma
+\begin{equation}
+\begin{aligned}
+\mathcal R_\alpha\vb u={}&(u_x\cos\alpha-u_y\sin\alpha)\vb e_1\\
+&+(u_x\sin\alpha+u_y\cos\alpha)\vb e_2.
+\end{aligned}
+\end{equation}
+
+A expressão acima fornece as duas componentes do vetor girado na base original. Escrevendo-as como uma coluna e identificando os coeficientes de $u_x$ e $u_y$, chegamos à representação matricial
+\begin{equation}
+[\mathcal R_\alpha\vb u]_{\mathcal B}=\underbrace{\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}}_{R(\alpha)}\begin{pmatrix}u_x\\u_y\end{pmatrix}.
+\label{eq:rot}
+\end{equation}
+A primeira coluna de $R(\alpha)$ contém as componentes de $\mathcal R_\alpha\vb e_1$; a segunda contém as componentes de $\mathcal R_\alpha\vb e_2$. Esse procedimento não é exclusivo de rotações: para construir a matriz de uma transformação linear em uma base, basta escrever as imagens dos vetores dessa base como colunas. Na Eq.~\eqref{eq:rot}, a base permanece fixa e é o vetor que se desloca angularmente no plano. Por isso chamamos essa operação de rotação ativa.
+
+\subsection{Mudança de base: transformação passiva}
+Suponhamos agora que o vetor $\vb u$ permaneça fixo no plano, como na Fig.~\ref{fig:rot}, e desejemos conhecer suas componentes $u'_x$ e $u'_y$ na base girada. O mesmo vetor possui duas representações:
+\begin{equation}
+\vb u=u_x\vb e_1+u_y\vb e_2=u'_x\vb e'_1+u'_y\vb e'_2.
+\label{eq:mesmovetor}
+\end{equation}
+Como a nova base também é ortonormal, as novas componentes podem ser obtidas projetando $\vb u$ sobre $\vb e'_1$ e $\vb e'_2$, exatamente como fizemos na Eq.~\eqref{eq:projecao}. Usando as expressões construídas para os vetores da nova base, temos
+\begin{align}
+u'_x&=\vb u\cdot\vb e'_1=u_x\cos\alpha+u_y\sin\alpha,\label{eq:uxprim}\\
+u'_y&=\vb u\cdot\vb e'_2=-u_x\sin\alpha+u_y\cos\alpha.\label{eq:uyprim}
+\end{align}
+Observe que as posições dos sinais negativos são distintas daquelas encontradas na rotação ativa. Reunindo as Eqs.~\eqref{eq:uxprim} e \eqref{eq:uyprim} em uma coluna, obtemos a matriz da transformação passiva:
+\begin{equation}
+[\vb u]_{\mathcal B'}=\begin{pmatrix}u'_x\\u'_y\end{pmatrix}=
+\begin{pmatrix}\cos\alpha&\sin\alpha\\-\sin\alpha&\cos\alpha\end{pmatrix}
+\begin{pmatrix}u_x\\u_y\end{pmatrix}=R(\alpha)^T[\vb u]_{\mathcal B}.
+\label{eq:passiva}
+\end{equation}
+Em outras palavras, girar os eixos de um ângulo $\alpha$ produz nas componentes do vetor o mesmo efeito que girar ativamente o vetor de um ângulo $-\alpha$ no sistema fixo. Essa distinção é essencial: uma operação altera o vetor geométrico, enquanto a outra altera apenas a sua representação.
+
+A mesma conclusão pode ser obtida por um caminho algébrico mais geral. Substituindo as novas bases na Eq.~\eqref{eq:mesmovetor} e identificando os coeficientes em relação a $\mathcal B$, encontramos
+\begin{equation}
+[\vb u]_{\mathcal B}=R(\alpha)[\vb u]_{\mathcal B'}.
+\label{eq:mudanca}
+\end{equation}
+Logo, a passagem da base antiga para a nova requer a matriz inversa. Em uma mudança de base geral, dada por uma matriz inversível $P$ cujas colunas são os novos vetores de base escritos na base antiga, vale $[\vb u]_{\mathcal B'}=P^{-1}[\vb u]_{\mathcal B}$. A inversa coincide com a transposta neste caso particular porque as bases envolvidas são ortonormais, propriedade que demonstramos a seguir.
+
+\subsection{Ortogonalidade, inversa e preservação de normas}
+Uma matriz de rotação deve preservar as distâncias e os ângulos entre vetores. Isso significa que o produto escalar de dois vetores não pode mudar quando rotacionamos ambos. A condição matricial que garante essa propriedade é apresentada no seguinte teorema.
 \begin{theorem}
 Uma matriz real quadrada $Q$ preserva o produto escalar euclidiano se, e somente se, $Q^TQ=I$.
 \end{theorem}
 \begin{proof}
 A igualdade $(Q\vb u)^T(Q\vb v)=\vb u^T\vb v$ para todos os vetores equivale a $\vb u^T(Q^TQ-I)\vb v=0$. Tomando $\vb u$ e $\vb v$ como vetores da base canônica, cada entrada de $Q^TQ-I$ é nula. A implicação inversa segue mediante substituição direta.
 \end{proof}
-Da Eq.~\eqref{eq:rot}, calculamos
-\begin{equation}R^TR=\begin{pmatrix}\cos^2\alpha+\sin^2\alpha&0\\0&\cos^2\alpha+\sin^2\alpha\end{pmatrix}=I,\qquad \det R=1.\end{equation}
-Logo $R^{-1}=R^T=R(-\alpha)$. O grupo ortogonal $O(n)$ contém matrizes com determinante $+1$ ou $-1$; o grupo especial ortogonal $SO(n)$ contém aquelas com determinante $+1$. A condição $\det Q=1$ isoladamente não garante ortogonalidade: $\operatorname{diag}(2,1/2)$ é um contraexemplo. Em três dimensões, rotações em torno dos eixos cartesianos constituem exemplos elementares de elementos de $SO(3)$. Por exemplo, $R_x(\alpha)=\operatorname{diag}(1,R(\alpha))$.
+Uma matriz que satisfaz essa condição é chamada ortogonal. Para a matriz construída na Eq.~\eqref{eq:rot}, podemos verificar explicitamente que
+\begin{align}
+R^TR&=\begin{pmatrix}\cos\alpha&\sin\alpha\\-\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\notag\\
+&=\begin{pmatrix}\cos^2\alpha+\sin^2\alpha&0\\0&\cos^2\alpha+\sin^2\alpha\end{pmatrix}=I.
+\label{eq:ortog}
+\end{align}
+O resultado confirma que os dois vetores-coluna da matriz são unitários e ortogonais. Como $R$ é quadrada, a Eq.~\eqref{eq:ortog} implica $R^{-1}=R^T=R(-\alpha)$, justificando a relação entre as Eqs.~\eqref{eq:passiva} e \eqref{eq:mudanca}. Além disso, tomando o mesmo vetor nas duas entradas do produto escalar, verificamos que $\|R\vb u\|^2=\|\vb u\|^2$. A rotação conserva, portanto, o módulo do vetor.
+
+Calculando o determinante de $R$, encontramos
+\begin{equation}
+\det R=\cos^2\alpha+\sin^2\alpha=1.
+\label{eq:detrot}
+\end{equation}
+O grupo ortogonal $O(n)$ contém matrizes com determinante $+1$ ou $-1$; o grupo especial ortogonal $SO(n)$ contém aquelas com determinante $+1$, que preservam a orientação. Uma matriz ortogonal de determinante $-1$ inverte a orientação. Entretanto, a condição $\det Q=1$ isoladamente não garante ortogonalidade: $\operatorname{diag}(2,1/2)$ é um contraexemplo, pois alonga vetores em uma direção e os contrai em outra. A matriz de rotação pertence a $SO(2)$ justamente porque satisfaz simultaneamente as Eqs.~\eqref{eq:ortog} e \eqref{eq:detrot}.
+
+\subsection{Exemplo: rotação de noventa graus}
+Consideremos o vetor $\vb u=2\vb e_1+\vb e_2$ e façamos $\alpha=\pi/2$. Nesse caso, $\vb e'_1=\vb e_2$ e $\vb e'_2=-\vb e_1$. Por conseguinte, a matriz construída anteriormente reduz-se a
+\begin{equation}
+R(\pi/2)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{equation}
+Se rotacionarmos ativamente o vetor em noventa graus no sentido anti-horário, aplicamos $R(\pi/2)$ à sua coluna. Se, em vez disso, deixarmos o vetor fixo e apenas girarmos os eixos, aplicamos a matriz inversa. Os resultados são distintos:
+\begin{align}
+[\mathcal R_{\pi/2}\vb u]_{\mathcal B}&=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}-1\\2\end{pmatrix},\label{eq:exativo}\\
+[\vb u]_{\mathcal B'}&=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\-2\end{pmatrix}.\label{eq:expassivo}
+\end{align}
+A Eq.~\eqref{eq:exativo} representa um vetor diferente do original. Já a Eq.~\eqref{eq:expassivo} representa o próprio vetor inicial: de fato, $1\vb e'_1-2\vb e'_2=\vb e_2+2\vb e_1=\vb u$. Nos dois casos, o módulo é $\sqrt{5}$. Esse exemplo permite conferir simultaneamente a interpretação física, os sinais das matrizes e a preservação de normas.
+
+\subsection{Rotações em três dimensões}
+O procedimento de construção por colunas se estende imediatamente para três dimensões. Consideremos primeiro uma rotação ativa de ângulo $\alpha$ em torno do eixo $z$, positiva segundo a regra da mão direita. O vetor $\vb e_3$ permanece fixo e os vetores $\vb e_1$ e $\vb e_2$ se transformam como nas Eqs.~\eqref{eq:e1rot} e \eqref{eq:e2rot}. Escrevendo os três vetores transformados como colunas, encontramos
+\begin{equation}
+R_z(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha&0\\\sin\alpha&\cos\alpha&0\\0&0&1\end{pmatrix}.
+\label{eq:rz}
+\end{equation}
+O bloco superior esquerdo da Eq.~\eqref{eq:rz} é precisamente a matriz de rotação plana. Para uma rotação em torno de $x$, o primeiro vetor de base permanece fixo e a rotação ocorre no plano $yz$; em torno de $y$, o segundo vetor permanece fixo e a rotação ocorre no plano $zx$. Pelo mesmo argumento de construção por colunas, obtemos
+\begin{align}
+R_x(\alpha)&=\begin{pmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{pmatrix},\label{eq:rx}\\
+R_y(\alpha)&=\begin{pmatrix}\cos\alpha&0&\sin\alpha\\0&1&0\\-\sin\alpha&0&\cos\alpha\end{pmatrix}.\label{eq:ry}
+\end{align}
+A Fig.~\ref{fig:rot3} ilustra as três rotações por meio de um vetor perpendicular ao eixo fixo. As setas curvas indicam o sentido positivo da rotação. Observe a ordem cíclica dos eixos: $y\to z$ em torno de $x$, $z\to x$ em torno de $y$ e $x\to y$ em torno de $z$. Esta é uma forma de recuperar geometricamente o sinal das componentes das matrizes.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.90,x={(.88cm,-.22cm)},y={(-.66cm,-.34cm)},z={(0cm,1cm)}]
+\begin{scope}
+\draw[->,thick] (0,0,0)--(2.3,0,0) node[right]{$x$};
+\draw[->,gray] (0,0,0)--(0,2.6,0) node[left]{$y$};
+\draw[->,gray] (0,0,0)--(0,0,2.6) node[above]{$z$};
+\draw[->,very thick] (0,0,0)--(0,1.8,0) node[above left=2pt]{$\vb u$};
+\draw[->,very thick] (0,0,0)--(0,0,1.8) node[right=4pt]{$R_x\vb u$};
+\draw[->,thick,dashed,domain=0:90,samples=40,variable=\t] plot (0,{1.24*cos(\t)},{1.24*sin(\t)});
+\node at (0,0,-1.85) { (a) Em torno de $x$};
+\end{scope}
+\begin{scope}[shift={(5.3cm,0cm)}]
+\draw[->,gray] (0,0,0)--(2.6,0,0) node[right]{$x$};
+\draw[->,thick] (0,0,0)--(0,2.3,0) node[left]{$y$};
+\draw[->,gray] (0,0,0)--(0,0,2.6) node[above]{$z$};
+\draw[->,very thick] (0,0,0)--(0,0,1.8) node[left=4pt]{$\vb u$};
+\draw[->,very thick] (0,0,0)--(1.8,0,0) node[above right=2pt]{$R_y\vb u$};
+\draw[->,thick,dashed,domain=0:90,samples=40,variable=\t] plot ({1.24*sin(\t)},0,{1.24*cos(\t)});
+\node at (0,0,-1.85) {(b) Em torno de $y$};
+\end{scope}
+\begin{scope}[shift={(10.6cm,0cm)}]
+\draw[->,gray] (0,0,0)--(2.6,0,0) node[right]{$x$};
+\draw[->,gray] (0,0,0)--(0,2.6,0) node[left]{$y$};
+\draw[->,thick] (0,0,0)--(0,0,2.6) node[above]{$z$};
+\draw[->,very thick] (0,0,0)--(1.8,0,0) node[above right=2pt]{$\vb u$};
+\draw[->,very thick] (0,0,0)--(0,1.8,0) node[above left=2pt]{$R_z\vb u$};
+\draw[->,thick,dashed,domain=0:90,samples=40,variable=\t] plot ({1.24*cos(\t)},{1.24*sin(\t)},0);
+\node at (0,0,-1.85) {(c) Em torno de $z$};
+\end{scope}
+\end{tikzpicture}
+\caption{Rotações ativas positivas de $90^\circ$ em torno de cada eixo cartesiano, segundo a regra da mão direita. O eixo de rotação permanece fixo.}
+\label{fig:rot3}
+\end{figure}
+
+As três matrizes pertencem a $SO(3)$. As transformações passivas correspondentes são novamente dadas pelas suas transpostas. Em três dimensões a ordem de composição das rotações em torno de eixos distintos é, em geral, relevante, pois a multiplicação de matrizes não é comutativa.
 \subsection{Simetrias e referenciais}
-Na mecânica clássica, a transformação entre referenciais inerciais pode ser expressa como $t'=t+b$, $\vb r'=Q\vb r+\vb u t+\vb c$, com rotação constante $Q\in SO(3)$, translação espacial $\vb c$ e velocidade relativa constante $\vb u$. Segue que $\vb a'=Q\vb a$. O grupo de Galileu próprio possui dez parâmetros contínuos: três rotações, três boosts, três translações espaciais e uma temporal. A relatividade restrita, em contraste, preserva o intervalo de Minkowski $\dd s^2=-c^2\dd t^2+\dd x^2+\dd y^2+\dd z^2$. O grupo de Lorentz possui seis parâmetros contínuos; ao adicionar as quatro translações espaço-temporais, obtém-se o grupo de Poincaré, com dez. A referência geométrica para a discussão clássica é Arnold~\cite{arnold}. A igualdade de número de parâmetros não implica supersimetria.
+As rotações constituem um exemplo de transformação que preserva a geometria do espaço. Para compreender seu papel na mecânica, é útil considerar grupos de transformações entre referenciais inerciais. Um grupo reúne operações que podem ser compostas, admite a transformação identidade e associa a cada transformação uma inversa. A noção de simetria física não significa que todas as coordenadas ou velocidades sejam iguais em dois referenciais, mas que as leis mantenham sua forma quando as grandezas são transformadas adequadamente.
+
+\paragraph{Grupo de Galileu.}
+Na mecânica clássica, o tempo é universal. Uma transformação galileana geral, com rotação espacial própria $Q\in SO(3)$, velocidade relativa constante $\vb u$, translação espacial $\vb b$ e translação temporal $b_0$, pode ser escrita como
+\begin{equation}
+t'=t+b_0,\qquad \vb r'=Q\vb r+\vb u t+\vb b.
+\label{eq:galileu}
+\end{equation}
+O sinal de $\vb u$ depende da convenção adotada para a velocidade relativa; aqui ele é definido pela própria Eq.~\eqref{eq:galileu}. Derivando a posição em relação ao tempo, obtemos a transformação da velocidade:
+\begin{equation}
+\vb v'=Q\vb v+\vb u.
+\end{equation}
+Uma segunda derivação fornece a aceleração:
+\begin{equation}
+\vb a'=Q\vb a.
+\end{equation}
+Assim, um movimento retilíneo uniforme em um referencial inercial também é retilíneo uniforme em outro. Se a força resultante transforma-se como vetor espacial, a equação newtoniana para massa constante conserva sua forma. O grupo de Galileu próprio possui dez parâmetros contínuos: três de rotação, três de velocidade relativa (\textit{boosts}), três de translação espacial e um de translação temporal~\cite{arnold}.
+
+\paragraph{Grupo de Lorentz.}
+Na relatividade restrita, desenvolvida por Einstein em 1905~\cite{einstein1905}, a invariância física não exige um tempo universal. A geometria proposta por Minkowski~\cite{minkowski} reúne espaço e tempo em uma estrutura quadridimensional. Na convenção de assinatura $(-,+,+,+)$, seu elemento de linha é
+\begin{equation}
+\dd s^2=-c^2\dd t^2+\dd x^2+\dd y^2+\dd z^2.
+\label{eq:mink}
+\end{equation}
+Em contraste com o produto escalar euclidiano, essa forma bilinear não é positiva definida: o intervalo quadrático de um deslocamento não nulo pode ser negativo, positivo ou zero. Logo, não constitui uma norma euclidiana nem uma distância métrica no sentido usado anteriormente.
+
+Escrevendo $X=(ct,x,y,z)^T$ e $\eta=\operatorname{diag}(-1,1,1,1)$, uma transformação de Lorentz linear pode ser representada por uma matriz $\Lambda$ que satisfaz a condição
+\begin{equation}
+\Lambda^T\eta\Lambda=\eta.
+\label{eq:lorentz}
+\end{equation}
+A Eq.~\eqref{eq:lorentz} desempenha, no espaço-tempo, um papel análogo à condição euclidiana $Q^TQ=I$. Ambas exprimem preservação de uma forma bilinear, mas as geometrias são distintas. O grupo de Lorentz possui seis parâmetros contínuos: três rotações espaciais e três boosts. Um boost ao longo de $x$, por exemplo, com velocidade relativa $U$ e origem coincidente em $t=0$, assume a forma
+\begin{equation}
+t'=\gamma\left(t-\frac{Ux}{c^2}\right),\qquad x'=\gamma(x-Ut),
+\quad \gamma=\frac{1}{\sqrt{1-U^2/c^2}}.
+\label{eq:boost}
+\end{equation}
+As coordenadas transversais permanecem inalteradas. No limite formal $c\to\infty$ para $U$ fixo, recuperamos $t'=t$ e $x'=x-Ut$, isto é, um boost galileano. Outra consequência da relatividade, discutida por Einstein em um artigo de 1905~\cite{einsteinenergia}, é a relação entre energia e inércia.
+
+\paragraph{Grupo de Poincaré.}
+Ao incluir as quatro translações espaço-temporais nas transformações de Lorentz, obtemos o grupo de Poincaré, cuja estrutura está associada aos trabalhos de Poincaré~\cite{poincare}. Uma transformação tem a forma afim
+\begin{equation}
+X'=\Lambda X+A,
+\end{equation}
+na qual $A$ é um vetor constante do espaço-tempo. As diferenças entre eventos transformam-se linearmente, de modo que o intervalo de Minkowski é preservado. O grupo possui dez parâmetros contínuos, tal como o grupo de Galileu, mas a igualdade do número de parâmetros não implica equivalência entre os grupos, muito menos supersimetria. A conexão entre simetrias contínuas e leis de conservação será retomada no estudo da dinâmica e da formulação lagrangiana.
+
+
 \section{Equações cinemáticas deduzidas por cálculo}
-Tomemos $t_0=0$, $x(0)=x_0$ e $v(0)=v_0$. O caso unidimensional é a forma mais simples de observar a estrutura das Eqs.~\eqref{eq:v}--\eqref{eq:a}.
+Tomemos $t_0=0$, $x(0)=x_0$ e $v(0)=v_0$. O caso unidimensional é a forma mais simples de observar a estrutura das Eq.~\eqref{eq:v}.
 \subsection{Movimento uniforme}
-Para $v$ constante, $\dd x=v\,\dd t$. Integrando dos valores iniciais aos finais,
+Para $v$ constante, a definição de velocidade permite escrever $\dd x=v\,\dd t$. Essa igualdade relaciona uma variação infinitesimal da posição ao intervalo de tempo correspondente. Integrando dos valores iniciais aos finais,
 \begin{equation}\int_{x_0}^{x(t)}\dd x'=v\int_0^t\dd t',\qquad x(t)=x_0+vt.\label{eq:mu}\end{equation}
 \subsection{Movimento uniformemente variado}
-Se $a$ é constante, a Eq.~\eqref{eq:a} implica
+A aceleração constante significa que a velocidade varia linearmente com o tempo. Para demonstrar essa afirmação, começamos pela Eq.~\eqref{eq:v}, separamos as variáveis e integramos utilizando a condição inicial $v(0)=v_0$:
 \begin{align}
 \int_{v_0}^{v(t)}\dd v'&=\int_0^t a\,\dd t',\\
 v(t)&=v_0+at.\label{eq:vel}
 \end{align}
-Substituímos a Eq.~\eqref{eq:vel} na definição da velocidade, obtendo
+A Eq.~\eqref{eq:vel} fornece a velocidade em cada instante, mas ainda não descreve a posição. Para encontrá-la, substituímos essa expressão na definição da velocidade e integramos novamente, agora utilizando a condição inicial $x(0)=x_0$:
 \begin{align}
 \int_{x_0}^{x(t)}\dd x'&=\int_0^t(v_0+at')\,\dd t',\\
 x(t)&=x_0+v_0t+\frac12at^2.\label{eq:pos}
 \end{align}
-Para eliminar explicitamente a dependência temporal, multiplicamos a equação da aceleração por $v$ e utilizamos a regra da cadeia:
+Após duas integrações, dispomos das funções $v(t)$ e $x(t)$. Em alguns problemas, entretanto, queremos relacionar diretamente posição e velocidade sem conhecer o tempo decorrido. Para eliminar explicitamente a dependência temporal, multiplicamos a equação da aceleração por $v$ e utilizamos a regra da cadeia:
 \begin{equation}\frac{\dd}{\dd t}\left(\frac{v^2}{2}\right)=v\frac{\dd v}{\dd t}=a\frac{\dd x}{\dd t}.\end{equation}
 A integração no tempo é válida inclusive durante uma inversão do movimento e resulta na equação de Torricelli,
 \begin{equation}v^2=v_0^2+2a(x-x_0).\label{eq:torricelli}\end{equation}
@@ -91,16 +468,47 @@ Com aceleração vetorial constante, as mesmas integrações conduzidas componen
 \end{align}
 Além de eliminar a necessidade de memorizar fórmulas distintas para cada eixo, esta forma permite estudar o lançamento de projéteis diretamente.
 \section{Lançamento oblíquo}
-Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, $\vb a=-g\vb e_y$, com $g>0$. Portanto,
-\begin{align}
-x(t)&=x_0+v_0\cos\theta\,t,\label{eq:px}\\
-y(t)&=h+v_0\sin\theta\,t-\frac12gt^2,\label{eq:py}\\
-v_x(t)&=v_0\cos\theta,\\
-v_y(t)&=v_0\sin\theta-gt.
-\end{align}
-Para $v_0\cos\theta\neq0$, isolamos o tempo na Eq.~\eqref{eq:px} e substituímos na Eq.~\eqref{eq:py}, obtendo
-\begin{equation}y(x)=h+(x-x_0)\tan\theta-\frac{g(x-x_0)^2}{2v_0^2\cos^2\theta}.\label{eq:traj}\end{equation}
-A trajetória é parabólica. O caso de lançamento vertical deve ser tratado diretamente pela Eq.~\eqref{eq:py}.
+Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0>0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, com $g>0$. A decomposição da velocidade inicial e da aceleração nos eixos cartesianos é dada por
+\begin{equation}
+v_{0x}=v_0\cos\theta,\quad v_{0y}=v_0\sin\theta,
+\qquad a_x=0,\quad a_y=-g.
+\label{eq:inicialproj}
+\end{equation}
+Essa escolha separa o problema em duas equações diferenciais independentes, que compartilham o mesmo tempo. No eixo horizontal, a aceleração é nula; no vertical, ela é constante e negativa, pois o eixo $y$ aponta para cima.
+
+Integrando a aceleração horizontal e aplicando a condição inicial na Eq.~\eqref{eq:inicialproj}, encontramos
+\begin{equation}
+v_x(t)=v_{0x}+\int_0^t 0\,\dd t'=v_0\cos\theta.
+\label{eq:vxproj}
+\end{equation}
+A velocidade horizontal permanece constante; a integração dessa expressão fornece a posição:
+\begin{equation}
+x(t)=x_0+\int_0^t v_0\cos\theta\,\dd t'=x_0+v_0\cos\theta\,t.
+\label{eq:px}
+\end{equation}
+No eixo vertical, a gravidade reduz a velocidade a uma taxa constante. Integrando a aceleração, temos
+\begin{equation}
+v_y(t)=v_{0y}+\int_0^t(-g)\,\dd t'=v_0\sin\theta-gt.
+\label{eq:vyproj}
+\end{equation}
+Como a altura inicial é $h$, a integração da velocidade vertical fornece a função horária da altura:
+\begin{equation}
+y(t)=h+\int_0^t(v_0\sin\theta-gt')\,\dd t'
+=h+v_0\sin\theta\,t-\frac12gt^2.
+\label{eq:py}
+\end{equation}
+O movimento horizontal é uniforme e o vertical é uniformemente variado. A trajetória geométrica pode ser obtida eliminando o tempo. Para $v_0\cos\theta\neq0$, isolamos $t$ na Eq.~\eqref{eq:px}:
+\begin{equation}
+t=\frac{x-x_0}{v_0\cos\theta}.
+\end{equation}
+Substituindo na Eq.~\eqref{eq:py}, obtemos
+\begin{equation}
+y(x)=h+(x-x_0)\tan\theta-\frac{g(x-x_0)^2}{2v_0^2\cos^2\theta}.
+\label{eq:traj}
+\end{equation}
+O coeficiente do termo quadrático é negativo, de modo que a trajetória é uma parábola de concavidade voltada para baixo. O caso de lançamento vertical deve ser tratado diretamente pela Eq.~\eqref{eq:py}, pois então a coordenada horizontal é constante.
+
+
 \begin{figure}[htb]\centering
 \begin{tikzpicture}[>=stealth,scale=1.15]
 \draw[->] (-.25,0)--(6.6,0) node[right]{$x$};\draw[->] (0,-.2)--(0,3) node[above]{$y$};
@@ -114,20 +522,111 @@ A trajetória é parabólica. O caso de lançamento vertical deve ser tratado di
 \end{tikzpicture}\caption{Trajetória ideal de um projétil lançado de altura $h$; no vértice, apenas a componente vertical da velocidade se anula.}\label{fig:proj}
 \end{figure}
 \subsection{Tempo de voo e alcance}
-Se o lançamento ocorre com $h\geq0$ e o projétil chega ao chão em $y=0$, a Eq.~\eqref{eq:py} é quadrática em $t$. A raiz não negativa correspondente ao impacto é
-\begin{equation}t_f=\frac{v_0\sin\theta+\sqrt{v_0^2\sin^2\theta+2gh}}{g}.\label{eq:tempo}\end{equation}
-O deslocamento horizontal é $D=v_0\cos\theta\,t_f$. Para lançamento e retorno à mesma altura, com componente vertical inicial positiva, $t_f=2v_0\sin\theta/g$ e $D=v_0^2\sin(2\theta)/g$. Para $v_0$ fixo e sem obstáculos, o alcance máximo nesse caso ocorre em $\theta=\pi/4$. Este último resultado explicita uma consequência do modelo, complementar à gravação.
-\subsection{Altura máxima e problema inverso}
-Quando $v_0\sin\theta>0$, o vértice é determinado pela condição $v_y(t_m)=0$, isto é,
-\begin{align}
-t_m&=\frac{v_0\sin\theta}{g},\\
-y_{\max}&=h+\frac{v_0^2\sin^2\theta}{2g}.\label{eq:altura}
-\end{align}
-Se a subida desejada é $H=y_{\max}-h$, a componente vertical inicial necessária é $v_{0y}=\sqrt{2gH}$. Se também desejamos atingir um ponto horizontal específico $x_*$ no vértice, devemos impor $x(t_m)=x_*$, além da condição de altura. Nesse caso, $v_{0x}=g(x_*-x_0)/v_{0y}$. Fixar somente a altura não determina o ângulo e a rapidez simultaneamente. Observe ainda que no vértice $v_y=0$, mas em um lançamento oblíquo a velocidade horizontal geralmente não é nula.
-\section{Síntese e observações sobre a gravação}
-A descrição cinemática é construída a partir das definições diferenciais de posição, velocidade e aceleração; as equações de aceleração constante são consequências dessas definições e de condições iniciais. A geometria do referencial é tratada separadamente da evolução física. Na exposição original, a passagem sobre grupos é introdutória; a classificação precisa das transformações de Galileu, Lorentz e Poincaré, a distinção ativa/passiva e a condição algébrica de ortogonalidade foram explicitadas nesta revisão. No lançamento oblíquo, fixamos o ângulo a partir da horizontal, corrigimos a decomposição vertical e distinguimos a velocidade vertical nula da velocidade total no vértice. A dedução do alcance máximo e a condição horizontal do problema inverso são complementos ao episódio.
+O tempo de voo é o intervalo entre o lançamento e o impacto com uma superfície. Conhecer esse tempo permite determinar a região em que o projétil pode atingir o solo, sem que seja necessário reconstruir numericamente toda a trajetória. Consideremos uma superfície horizontal em $y=0$ e uma altura inicial $h\geq0$. A condição de impacto é $y(t_f)=0$. Substituindo a função horária da altura, Eq.~\eqref{eq:py}, obtemos
+\begin{equation}
+h+v_0\sin\theta\,t_f-\frac{g}{2}t_f^2=0.
+\end{equation}
+Multiplicando por $-2$ para eliminar a fração, tratamos o problema como uma equação quadrática:
+\begin{equation}
+gt_f^2-2v_0\sin\theta\,t_f-2h=0.
+\end{equation}
+O discriminante é $4v_0^2\sin^2\theta+8gh\geq0$. Usando a fórmula das raízes, chegamos a
+\begin{equation}
+t_\pm=\frac{v_0\sin\theta\pm\sqrt{v_0^2\sin^2\theta+2gh}}{g}.
+\end{equation}
+Para $h>0$, a raiz com sinal negativo é estritamente negativa: ela corresponde à extrapolação matemática da trajetória a um instante anterior ao lançamento. A raiz positiva representa o impacto após o lançamento. Assim,
+\begin{equation}
+t_f=\frac{v_0\sin\theta+\sqrt{v_0^2\sin^2\theta+2gh}}{g}.
+\label{eq:tempo}
+\end{equation}
+Se $h=0$ e a componente vertical inicial é positiva, uma raiz corresponde ao instante inicial, e a outra, ao retorno ao chão. Se $h=0$ e $v_{0y}\leq0$, não existe fase de voo de duração positiva acima da superfície. Essa distinção assegura que a solução algébrica corresponda ao cenário físico.
 
-Para continuar, considere uma partícula lançada de altura $h$ e explore os limites $h\to0$ e $\theta\to0$ da Eq.~\eqref{eq:tempo}. A dinâmica newtoniana, o centro de massa, as leis de conservação e o problema da cunha, discutidos na pauta preparatória, não foram desenvolvidos na gravação e ficam reservados para uma continuação.
+O alcance horizontal, para lançamento para a direita, é a distância percorrida entre o ponto inicial e o ponto de impacto. Usando a expressão da posição horizontal, Eq.~\eqref{eq:px}, resulta
+\begin{equation}
+D=x(t_f)-x_0=v_0\cos\theta\,t_f.
+\end{equation}
+Para um lançamento no sentido oposto, a distância seria o módulo desse deslocamento. No caso particular de lançamento e retorno à mesma altura, com componente vertical inicial positiva, a Eq.~\eqref{eq:tempo} torna-se
+\begin{equation}
+t_f=\frac{2v_0\sin\theta}{g}.
+\end{equation}
+Substituindo esse resultado na expressão do alcance e empregando a identidade do seno do ângulo duplo,
+\begin{equation}
+D=\frac{2v_0^2\sin\theta\cos\theta}{g}
+=\frac{v_0^2\sin(2\theta)}{g}.
+\label{eq:alcance}
+\end{equation}
+Para rapidez inicial fixa e $0<\theta<\pi/2$, o alcance é máximo quando $\sin(2\theta)=1$. Portanto, nas condições ideais e com lançamento e chegada à mesma altura, o ângulo ótimo é $\theta=\pi/4$, e o alcance máximo é $v_0^2/g$. A condição de alturas iguais é essencial; se $h>0$, o ângulo que maximiza o alcance em geral é diferente de $45^\circ$.
+
+\subsection{Altura máxima e problema inverso}
+A altura máxima é um problema de extremos de função. Admitamos $v_{0y}=v_0\sin\theta>0$, de modo que inicialmente a partícula esteja subindo. A função cuja altura queremos maximizar é
+\begin{equation}
+y(t)=h+v_0\sin\theta\,t-\frac{g}{2}t^2.
+\end{equation}
+A primeira derivada em relação ao tempo é a velocidade vertical:
+\begin{equation}
+\frac{\dd y}{\dd t}=v_0\sin\theta-gt.
+\end{equation}
+Em um extremo interior do intervalo de voo, a derivada deve ser nula. Designando por $t_m$ o instante em que o projétil atinge o vértice,
+\begin{equation}
+v_0\sin\theta-gt_m=0.
+\end{equation}
+Isolando o tempo, obtemos
+\begin{equation}
+t_m=\frac{v_0\sin\theta}{g}.
+\label{eq:tm}
+\end{equation}
+Para verificar se o extremo é de fato um máximo, calculamos a segunda derivada:
+\begin{equation}
+\frac{\dd^2y}{\dd t^2}=-g<0.
+\end{equation}
+A função é estritamente côncava e o ponto crítico é seu máximo. Substituímos agora a Eq.~\eqref{eq:tm} na função horária da altura:
+\begin{equation}
+y(t_m)=h+v_0\sin\theta\left(\frac{v_0\sin\theta}{g}\right)
+-\frac{g}{2}\left(\frac{v_0\sin\theta}{g}\right)^2.
+\end{equation}
+O primeiro termo dependente do tempo é duas vezes maior, em módulo, que o termo quadrático negativo. Simplificando, encontramos a altura máxima em relação ao chão:
+\begin{equation}
+y_{\max}=h+\frac{v_0^2\sin^2\theta}{2g}.
+\label{eq:altura}
+\end{equation}
+Se a componente vertical inicial é nula ou negativa, a altura máxima no intervalo físico de voo é a própria altura de lançamento $h$. No vértice de um lançamento oblíquo ascendente, a componente vertical é nula, mas a velocidade horizontal permanece constante e, em geral, não nula. A aceleração gravitacional também permanece diferente de zero.
+
+O problema pode ser invertido. Suponhamos que se deseje elevar um projétil a uma altura $H=y_{\max}-h>0$ acima do ponto de lançamento. Escrevendo a Eq.~\eqref{eq:altura} em termos da componente vertical inicial, temos
+\begin{equation}
+H=\frac{v_{0y}^2}{2g}.
+\end{equation}
+Escolhemos a raiz positiva, pois o lançamento deve começar com movimento ascendente:
+\begin{equation}
+v_{0y}=\sqrt{2gH}.
+\label{eq:invvy}
+\end{equation}
+Fixar somente a altura não determina a componente horizontal. Se quisermos também que o vértice seja atingido em uma posição horizontal específica $x_*$, impomos a condição
+\begin{equation}
+x_*=x_0+v_{0x}t_m.
+\end{equation}
+Utilizando $t_m=v_{0y}/g$, isolamos a componente horizontal necessária:
+\begin{equation}
+v_{0x}=\frac{g(x_*-x_0)}{v_{0y}}.
+\label{eq:invvx}
+\end{equation}
+Uma vez determinadas as duas componentes, recuperamos a rapidez inicial e o ângulo de lançamento:
+\begin{equation}
+v_0=\sqrt{v_{0x}^2+v_{0y}^2},\qquad
+\theta=\operatorname{atan2}(v_{0y},v_{0x}).
+\end{equation}
+O problema inverso ilustra a utilidade das condições adicionais: em vez de apenas predizer a trajetória, as equações permitem selecionar as condições iniciais que produzem um resultado desejado.
+
+\section{Observações gerais}
+Os conceitos desenvolvidos constituem a base para a análise de sistemas mecânicos mais complexos. Algumas observações técnicas merecem ser destacadas:
+\begin{itemize}
+\item As definições diferenciais de velocidade e aceleração independem da hipótese de aceleração constante. As equações deduzidas nas seções de movimento uniformemente variado, entretanto, dependem dessa hipótese~\cite{openstax}.
+\item A mudança passiva de base não altera o vetor geométrico, enquanto uma rotação ativa modifica o vetor no referencial fixo. Ortogonalidade garante a preservação do produto escalar; o determinante positivo distingue as rotações próprias.
+\item A ortogonalidade de duas funções não nulas implica sua independência linear no espaço munido de produto escalar. No caso dos novos versores, a independência é demonstrada diretamente pelo sistema da Eq.~\eqref{eq:sistema}, sem confundir a independência de vetores com a independência de funções trigonométricas.
+\item Referenciais inerciais clássicos estão relacionados por transformações de Galileu. A relatividade restrita modifica a estrutura espaço-temporal e utiliza transformações de Lorentz; a inclusão de translações conduz ao grupo de Poincaré~\cite{arnold,einstein1905,minkowski,poincare}.
+\item No lançamento oblíquo ideal, as componentes horizontal e vertical evoluem independentemente, mas compartilham o tempo. A condição de máximo da altura anula apenas a componente vertical da velocidade. O alcance ótimo de $45^\circ$ vale para alturas inicial e final iguais, sem resistência do ar~\cite{openstax}.
+\item A formulação newtoniana e a lagrangiana oferecem caminhos complementares para o estudo da dinâmica. Centro de massa, conservação de momento e energia, forças de vínculo e o problema do bloco sobre uma cunha são desenvolvimentos naturais para os próximos episódios~\cite{goldstein,arnold}.
+\end{itemize}
+
 \bibliographystyle{unsrt}
 \bibliography{referencias}
 \end{document}
