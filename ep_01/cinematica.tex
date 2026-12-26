@@ -50,28 +50,38 @@ A velocidade mede a taxa instantânea de variação da posição, enquanto a ace
 \end{equation}
 A velocidade, quando não nula, é tangente à trajetória e orientada no sentido do movimento; a rapidez é o seu módulo. A aceleração pode modificar tanto a rapidez quanto a direção da velocidade. Um movimento circular uniforme, por exemplo, possui rapidez constante, mas aceleração não nula.
 
-No plano e no espaço tridimensional, respectivamente, uma escolha de parametrizações possíveis é
+Na reta real, no plano e no espaço tridimensional, respectivamente, podemos escolher as seguintes parametrizações, com $t\geq0$:
 \begin{equation}
-\vb r_2(t)=(t,t^2),\qquad \vb r_3(t)=(\cos t,\sin t,t).
+r_1(t)=t^2,\qquad \vb r_2(t)=(t,t^2),\qquad \vb r_3(t)=(\cos t,\sin t,t).
 \label{eq:curvas}
 \end{equation}
-Nesses exemplos, escritos em unidades normalizadas, a primeira trajetória é parabólica, enquanto a segunda descreve uma hélice de raio unitário. Em cada instante, as derivadas das coordenadas fornecem as componentes da velocidade, como ilustra a Fig.~\ref{fig:curvas}.
+Em unidades normalizadas, a primeira descreve um movimento unidimensional com aceleração constante, a segunda é uma parábola e a terceira é uma hélice de raio unitário. A derivada da posição escalar fornece a velocidade algébrica na reta, enquanto as derivadas das coordenadas vetoriais fornecem as componentes da velocidade (Fig.~\ref{fig:curvas}).
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=.88]
+\begin{tikzpicture}[>=Stealth,scale=.89]
 \begin{scope}[shift={(0,0)}]
-\draw[->] (-.35,0)--(4,0) node[right]{$x$};
-\draw[->] (0,-.3)--(0,3.6) node[above]{$y$};
-\draw[thick,domain=.15:2.55,samples=60] plot (\x,{.42*\x*\x});
+\draw[->] (-.35,0)--(4.1,0) node[right]{$x$};
+\draw (0,-.10)--(0,.10) node[below=3pt]{$0$};
+\draw[very thick] (.40,0)--(3.8,0);
+\fill (.85,0) circle(2pt) node[below=5pt]{$r_1(t_1)$};
+\fill (2.6,0) circle(2pt) node[below=5pt]{$r_1(t_2)$};
+\draw[->,thick] (2.6,.19)--(3.7,.19) node[above]{$v>0$};
+\node at (1.9,1.4) {$t_2>t_1\geq0$};
+\node at (1.9,-1.23) {(a) Reta real};
+\end{scope}
+\begin{scope}[shift={(5.3,0)}]
+\draw[->] (-.25,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-.25)--(0,3.5) node[above]{$y$};
+\draw[thick,domain=.10:2.55,samples=60] plot (\x,{.42*\x*\x});
 \coordinate (P) at (1.65,1.14345);
 \fill (P) circle(2pt) node[above left=3pt]{$\vb r_2(t)$};
 \draw[->,thick] (P)--++(.83,1.15) node[above right]{$\vb v$};
 \draw[dotted] (P)--(1.65,0);
 \draw[dotted] (P)--(0,1.14345);
-\node at (1.8,-.92) { (a) Curva plana};
+\node at (1.65,-1.23) {(b) Curva plana};
 \end{scope}
-\begin{scope}[shift={(7.7,.25)},x={(-.72cm,-.32cm)},y={(.88cm,-.12cm)},z={(0cm,1.05cm)}]
+\begin{scope}[shift={(12.0,.25)},x={(-.72cm,-.32cm)},y={(.88cm,-.12cm)},z={(0cm,1.05cm)}]
 \draw[->] (0,0,0)--(2.0,0,0) node[below left]{$x$};
 \draw[->] (0,0,0)--(0,2.15,0) node[right]{$y$};
 \draw[->] (0,0,0)--(0,0,3.55) node[above]{$z$};
@@ -80,10 +90,10 @@ Nesses exemplos, escritos em unidades normalizadas, a primeira trajetória é pa
 \coordinate (H) at (0,1,1.875);
 \fill (H) circle(2pt) node[right=6pt]{$\vb r_3(t)$};
 \draw[->,thick] (H)--(-.65,1,2.2) node[above right]{$\vb v$};
-\node at (0,0,-1.3) {(b) Hélice espacial};
+\node at (0,0,-1.48) {(c) Hélice espacial};
 \end{scope}
 \end{tikzpicture}
-\caption{Exemplos de trajetórias parametrizadas no plano e no espaço. A velocidade é tangente à curva em cada ponto regular. Os desenhos são esquemáticos, com escalas gráficas próprias.}
+\caption{Trajetórias parametrizadas em uma, duas e três dimensões. Na reta, a posição e a velocidade são escalares relativos ao eixo orientado; no plano e no espaço, a velocidade é tangente à curva em cada ponto regular. Os desenhos são esquemáticos, com escalas próprias.}
 \label{fig:curvas}
 \end{figure}
 Em três dimensões, as coordenadas cartesianas fornecem diretamente
@@ -109,7 +119,7 @@ Os números $u_x$ e $u_y$ são as componentes do vetor em relação aos eixos ca
 u_x=\vb u\cdot\vb e_1,\qquad u_y=\vb u\cdot\vb e_2.
 \label{eq:projecao}
 \end{equation}
-Assim, as componentes são precisamente as projeções escalares do vetor sobre os eixos. O produto escalar de $\vb u$ consigo mesmo também permite calcular sua norma. Substituindo a decomposição da Eq.~\eqref{eq:decomp} e utilizando a ortonormalidade, os termos cruzados se anulam, resultando em
+As componentes correspondem às projeções escalares sobre os eixos. Para determinar a norma do vetor, calculamos seu produto escalar consigo mesmo. Substituindo a Eq.~\eqref{eq:decomp} e usando a ortonormalidade, os termos cruzados se anulam. Obtemos
 \begin{equation}
 \|\vb u\|^2=\vb u\cdot\vb u=u_x^2+u_y^2.
 \label{eq:norma}
@@ -153,55 +163,56 @@ Na base canônica de $\R^2$, os versores que definem os eixos cartesianos têm u
 O primeiro vetor possui somente componente horizontal, e o segundo, somente componente vertical. Ambos têm norma unitária. Além disso, são linearmente independentes: a equação $A\vb e_1+B\vb e_2=\vb 0$ implica $A=B=0$.
 
 Escolhamos um novo sistema cartesiano com a mesma origem, cujos eixos foram girados de um ângulo $\alpha$ no sentido anti-horário em relação ao sistema original. A nova base será $\mathcal B'=(\vb e'_1,\vb e'_2)$, conforme a Fig.~\ref{fig:rot}. Nosso objetivo é determinar as componentes desses novos versores em termos dos antigos.
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=1.25,>=Stealth]
-\draw[->,thick] (-1.8,0)--(3.7,0) node[right]{$x$};
-\draw[->,thick] (0,-.5)--(0,3.1) node[above]{$y$};
-\draw[->,dashed] (0,0)--(30:3.8) node[right]{$x'$};
-\draw[->,dashed] (0,0)--(120:2.9) node[above left]{$y'$};
+Para construir a nova base geometricamente, tomemos dois vetores não nulos, $\vb w_1=a\vb e'_1$ e $\vb w_2=b\vb e'_2$, com comprimentos arbitrários $a,b>0$. Como a rotação é rígida, o ângulo entre eles é $\pi/2$. A Fig.~\ref{fig:projbase}, ao lado da Fig.~\ref{fig:rot}, explicita as projeções desses vetores na base original.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\draw[->,thick] (-1.75,0)--(3.4,0) node[right]{$x$};
+\draw[->,thick] (0,-.4)--(0,3.15) node[above]{$y$};
+\draw[->,dashed] (0,0)--(30:3.45) node[right]{$x'$};
+\draw[->,dashed] (0,0)--(120:2.75) node[above left]{$y'$};
 \draw[->,thick] (0,0)--(1,0) node[below=3pt]{$\vb e_1$};
 \draw[->,thick] (0,0)--(0,1);\node[left=2pt] at (0,1.32) {$\vb e_2$};
-\draw[->,very thick] (0,0)--(30:1) node[above right=4pt]{$\vb e'_1$};
-\draw[->,very thick] (0,0)--(120:1) node[left=5pt]{$\vb e'_2$};
-\draw[->] (2.35,0) arc (0:30:2.35) node[midway,right=3pt]{$\alpha$};
+\draw[->,very thick] (0,0)--(30:1) node[above right=3pt]{$\vb e'_1$};
+\draw[->,very thick] (0,0)--(120:1) node[left=3pt]{$\vb e'_2$};
+\draw[->] (2.45,0) arc (0:30:2.45) node[midway,right=3pt]{$\alpha$};
 \draw[->,very thick] (0,0)--(60:2.4) node[above right]{$\vb u$};
 \node[below left] at (0,0) {$O$};
 \end{tikzpicture}
-\caption{Dois sistemas cartesianos com a mesma origem. A base $\mathcal B'$ é obtida por uma rotação anti-horária de ângulo $\alpha$ da base $\mathcal B$. O vetor $\vb u$ pode ser representado em qualquer uma delas.}
+\caption{Bases cartesiana $\mathcal B$ e girada $\mathcal B'$ e um vetor geométrico $\vb u$.}
 \label{fig:rot}
-\end{figure}
-
-Sigamos a construção geométrica da gravação. Inicialmente, tomemos dois vetores de mesmo comprimento $\rho>0$, orientados ao longo dos novos eixos, sem exigir ainda que sejam unitários. Como a rotação é rígida, o ângulo entre esses vetores é $\pi/2$. A Fig.~\ref{fig:projbase} explicita suas projeções.
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth,scale=1.08]
-\begin{scope}
-\draw[->] (-.35,0)--(3.6,0) node[right]{$x$};
-\draw[->] (0,-.3)--(0,2.5) node[above]{$y$};
-\coordinate (A) at (30:3);
-\draw[->,very thick] (0,0)--(A) node[above right]{$\vb w_1$};
-\draw[dashed] (A)--(2.598,0) node[below]{$\rho\cos\alpha$};
-\draw[dashed] (A)--(0,1.5) node[left]{$\rho\sin\alpha$};
-\draw[->] (.7,0) arc (0:30:.7) node[right=2pt]{$\alpha$};
-\node at (1.5,-.85) {(a) Primeiro eixo};
-\end{scope}
-\begin{scope}[shift={(9,0)}]
-\draw[->] (-2.6,0)--(.95,0) node[right]{$x$};
-\draw[->] (0,-.3)--(0,3.35) node[above]{$y$};
-\coordinate (B) at (120:3);
-\draw[->,very thick] (0,0)--(B) node[above left]{$\vb w_2$};
-\draw[dashed] (B)--(-1.5,0) node[below]{$-\rho\sin\alpha$};
-\draw[dashed] (B)--(0,2.598) node[right]{$\rho\cos\alpha$};
-\draw[->] (0,.86) arc(90:120:.86) node[above left=2pt]{$\alpha$};
-\node at (-.85,-.85) {(b) Segundo eixo};
-\end{scope}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\draw[->] (-2.25,0)--(3.75,0) node[right]{$x$};
+\draw[->] (0,-.4)--(0,3.25) node[above]{$y$};
+\coordinate (A) at (30:3.3);
+\coordinate (B) at (120:2.8);
+\draw[dashed] (A)--(2.857884,0) node[below]{$a\cos\alpha$};
+\draw[dashed] (A)--(0,1.65) node[above right=1pt]{$a\sin\alpha$};
+\draw[dashed] (B)--(-1.4,0) node[below]{$-b\sin\alpha$};
+\draw[dashed] (B)--(0,2.424871) node[right=1pt]{$b\cos\alpha$};
+\draw[->,very thick] (0,0)--(A);
+\draw[->,very thick] (0,0)--(B);
+\node[above right=2pt] at (A) {$\vb w_1=a\vb e'_1$};
+\node[above left=1pt] at (B) {$\vb w_2=b\vb e'_2$};
+\draw[->] (.85,0) arc (0:30:.85) node[right=1pt]{$\alpha$};
+\draw[->] (0,.95) arc (90:120:.95) node[above left=1pt]{$\alpha$};
+\node[below right] at (0,0) {$O$};
 \end{tikzpicture}
-\caption{Projeções dos vetores de comprimento $\rho$ nos eixos originais. Para $0<\alpha<\pi/2$, o segundo vetor está no segundo quadrante e sua componente horizontal é negativa.}
+\caption{Projeções na base original de $\vb w_1$ e $\vb w_2$, situados nas direções dos novos eixos $\vb e'_1$ e $\vb e'_2$, respectivamente.}
 \label{fig:projbase}
+\end{minipage}
 \end{figure}
 
-O primeiro vetor forma um ângulo $\alpha$ com o eixo horizontal. Pelo triângulo retângulo, sua projeção horizontal é $\rho\cos\alpha$ e a vertical é $\rho\sin\alpha$. Consequentemente,
+
+O primeiro vetor forma um ângulo $\alpha$ com o eixo horizontal. Pelo triângulo retângulo, sua projeção horizontal é $a\cos\alpha$ e a vertical é $a\sin\alpha$. Consequentemente,
 \begin{equation}
-\vb w_1=\rho\cos\alpha\,\vb e_1+\rho\sin\alpha\,\vb e_2.
+\vb w_1=a\cos\alpha\,\vb e_1+a\sin\alpha\,\vb e_2.
 \end{equation}
 Já o segundo vetor forma um ângulo $\alpha+\pi/2$ com o eixo horizontal positivo. As identidades trigonométricas fornecem
 \begin{equation}
@@ -210,17 +221,13 @@ Já o segundo vetor forma um ângulo $\alpha+\pi/2$ com o eixo horizontal positi
 \end{equation}
 Assim, a componente horizontal do segundo vetor tem sinal negativo:
 \begin{equation}
-\vb w_2=-\rho\sin\alpha\,\vb e_1+\rho\cos\alpha\,\vb e_2.
+\vb w_2=-b\sin\alpha\,\vb e_1+b\cos\alpha\,\vb e_2.
 \end{equation}
-Como os vetores devem ser versores, dividimos cada um pelo seu comprimento $\rho$. As expressões normalizadas são
-\begin{equation}
-\vb e'_1=\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2,
-\label{eq:e1rot}
-\end{equation}
-\begin{equation}
-\vb e'_2=-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2.
-\label{eq:e2rot}
-\end{equation}
+Para obter os versores, dividimos $\vb w_1$ por $a$ e $\vb w_2$ por $b$. As expressões normalizadas são
+\begin{align}
+&\vb e'_1=\cos\alpha\,\vb e_1+\sin\alpha\,\vb e_2,\label{eq:e1rot}\\
+&\vb e'_2=-\sin\alpha\,\vb e_1+\cos\alpha\,\vb e_2.\label{eq:e2rot}
+\end{align}
 Devemos verificar se esses vetores realmente constituem uma base ortonormal. Começamos calculando as normas por meio da identidade trigonométrica fundamental:
 \begin{equation}
 \|\vb e'_1\|^2=\|\vb e'_2\|^2=\cos^2\alpha+\sin^2\alpha=1.
@@ -318,11 +325,11 @@ Uma matriz real quadrada $Q$ preserva o produto escalar euclidiano se, e somente
 A igualdade $(Q\vb u)^T(Q\vb v)=\vb u^T\vb v$ para todos os vetores equivale a $\vb u^T(Q^TQ-I)\vb v=0$. Tomando $\vb u$ e $\vb v$ como vetores da base canônica, cada entrada de $Q^TQ-I$ é nula. A implicação inversa segue mediante substituição direta.
 \end{proof}
 Uma matriz que satisfaz essa condição é chamada ortogonal. Para a matriz construída na Eq.~\eqref{eq:rot}, podemos verificar explicitamente que
-\begin{align}
-R^TR&=\begin{pmatrix}\cos\alpha&\sin\alpha\\-\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\notag\\
-&=\begin{pmatrix}\cos^2\alpha+\sin^2\alpha&0\\0&\cos^2\alpha+\sin^2\alpha\end{pmatrix}=I.
+\begin{equation}
+R^TR=\begin{pmatrix}\cos\alpha&\sin\alpha\\-\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}
+=\begin{pmatrix}\cos^2\alpha+\sin^2\alpha&0\\0&\cos^2\alpha+\sin^2\alpha\end{pmatrix}=I.
 \label{eq:ortog}
-\end{align}
+\end{equation}
 O resultado confirma que os dois vetores-coluna da matriz são unitários e ortogonais. Como $R$ é quadrada, a Eq.~\eqref{eq:ortog} implica $R^{-1}=R^T=R(-\alpha)$, justificando a relação entre as Eqs.~\eqref{eq:passiva} e \eqref{eq:mudanca}. Além disso, tomando o mesmo vetor nas duas entradas do produto escalar, verificamos que $\|R\vb u\|^2=\|\vb u\|^2$. A rotação conserva, portanto, o módulo do vetor.
 
 Calculando o determinante de $R$, encontramos
@@ -351,10 +358,12 @@ R_z(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha&0\\\sin\alpha&\cos\alpha&0\\0&
 \label{eq:rz}
 \end{equation}
 O bloco superior esquerdo da Eq.~\eqref{eq:rz} é precisamente a matriz de rotação plana. Para uma rotação em torno de $x$, o primeiro vetor de base permanece fixo e a rotação ocorre no plano $yz$; em torno de $y$, o segundo vetor permanece fixo e a rotação ocorre no plano $zx$. Pelo mesmo argumento de construção por colunas, obtemos
-\begin{align}
-R_x(\alpha)&=\begin{pmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{pmatrix},\label{eq:rx}\\
-R_y(\alpha)&=\begin{pmatrix}\cos\alpha&0&\sin\alpha\\0&1&0\\-\sin\alpha&0&\cos\alpha\end{pmatrix}.\label{eq:ry}
-\end{align}
+\begin{equation}
+R_x(\alpha)=\begin{pmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{pmatrix},
+\qquad
+R_y(\alpha)=\begin{pmatrix}\cos\alpha&0&\sin\alpha\\0&1&0\\-\sin\alpha&0&\cos\alpha\end{pmatrix}.
+\label{eq:rxry}
+\end{equation}
 A Fig.~\ref{fig:rot3} ilustra as três rotações por meio de um vetor perpendicular ao eixo fixo. As setas curvas indicam o sentido positivo da rotação. Observe a ordem cíclica dos eixos: $y\to z$ em torno de $x$, $z\to x$ em torno de $y$ e $x\to y$ em torno de $z$. Esta é uma forma de recuperar geometricamente o sinal das componentes das matrizes.
 
 \begin{figure}[htbp]\centering
@@ -452,23 +461,38 @@ A aceleração constante significa que a velocidade varia linearmente com o temp
 v(t)&=v_0+at.\label{eq:vel}
 \end{align}
 A Eq.~\eqref{eq:vel} fornece a velocidade em cada instante, mas ainda não descreve a posição. Para encontrá-la, substituímos essa expressão na definição da velocidade e integramos novamente, agora utilizando a condição inicial $x(0)=x_0$:
-\begin{align}
-\int_{x_0}^{x(t)}\dd x'&=\int_0^t(v_0+at')\,\dd t',\\
-x(t)&=x_0+v_0t+\frac12at^2.\label{eq:pos}
-\end{align}
+\begin{equation}
+\int_{x_0}^{x(t)}\dd x'=\int_0^t(v_0+at')\,\dd t'
+\quad\Longrightarrow\quad
+x(t)=x_0+v_0t+\frac12at^2.
+\label{eq:pos}
+\end{equation}
 Após duas integrações, dispomos das funções $v(t)$ e $x(t)$. Em alguns problemas, entretanto, queremos relacionar diretamente posição e velocidade sem conhecer o tempo decorrido. Para eliminar explicitamente a dependência temporal, multiplicamos a equação da aceleração por $v$ e utilizamos a regra da cadeia:
 \begin{equation}\frac{\dd}{\dd t}\left(\frac{v^2}{2}\right)=v\frac{\dd v}{\dd t}=a\frac{\dd x}{\dd t}.\end{equation}
 A integração no tempo é válida inclusive durante uma inversão do movimento e resulta na equação de Torricelli,
 \begin{equation}v^2=v_0^2+2a(x-x_0).\label{eq:torricelli}\end{equation}
 As Eqs.~\eqref{eq:vel}, \eqref{eq:pos} e \eqref{eq:torricelli} são relações complementares na descrição da evolução sob aceleração constante. A Eq.~\eqref{eq:mu} corresponde ao limite $a=0$. A apresentação convencional da cinemática encontra-se em \cite{openstax}.
 \subsection{Generalização vetorial}
-Com aceleração vetorial constante, as mesmas integrações conduzidas componente a componente fornecem
-\begin{align}
-\vb v(t)&=\vb v_0+\vb a t,\\
-\vb r(t)&=\vb r_0+\vb v_0t+\frac12\vb a t^2,\\
-\|\vb v(t)\|^2&=\|\vb v_0\|^2+2\vb a\cdot(\vb r(t)-\vb r_0).
-\end{align}
-Além de eliminar a necessidade de memorizar fórmulas distintas para cada eixo, esta forma permite estudar o lançamento de projéteis diretamente.
+As equações cinemáticas unidimensionais podem ser generalizadas para o movimento no plano ou no espaço quando a aceleração vetorial $\vb a$ é constante. As integrações são realizadas componente a componente, mas a representação vetorial reúne os resultados em uma única expressão.
+
+A partir da definição $\vb a=\dd\vb v/\dd t$, integramos ambos os membros de $0$ a $t$. Como $\vb a$ é constante, temos $\vb v(t)-\vb v_0=\vb a\int_0^t\dd t'$, de onde segue a equação da velocidade:
+\begin{equation}
+\vb v(t)=\vb v_0+\vb a t.
+\label{eq:vetvel}
+\end{equation}
+A posição resulta de uma segunda integração, pois $a=\dd^2x/\dd t^2$ em uma dimensão e $\vb a=\dd^2\vb r/\dd t^2$ no caso vetorial. Como $\vb v=\dd\vb r/\dd t$, substituímos a Eq.~\eqref{eq:vetvel} na integral $\vb r(t)=\vb r_0+\int_0^t\vb v(t')\,\dd t'$. Obtemos
+\begin{equation}
+\vb r(t)=\vb r_0+\vb v_0t+\frac12\vb a t^2.
+\label{eq:vetpos}
+\end{equation}
+A terceira relação elimina o tempo. Em uma dimensão, a regra da cadeia fornece $a=\dd v/\dd t=(\dd v/\dd x)(\dd x/\dd t)=v\,\dd v/\dd x$, em intervalos nos quais $v$ é uma função diferenciável de $x$. Integrar $v\,\dd v=a\,\dd x$ fornece a equação de Torricelli.
+
+No caso vetorial, usamos $\vb v\cdot\vb a=\vb a\cdot\dd\vb r/\dd t=\dd(\|\vb v\|^2/2)/\dd t$. Integramos no tempo com $\vb a$ constante, sem dividir por componentes da velocidade. Obtemos
+\begin{equation}
+\|\vb v(t)\|^2=\|\vb v_0\|^2+2\vb a\cdot(\vb r(t)-\vb r_0).
+\label{eq:vettorricelli}
+\end{equation}
+A Eq.~\eqref{eq:vetvel} fornece a velocidade em cada instante, a Eq.~\eqref{eq:vetpos} determina a posição e a Eq.~\eqref{eq:vettorricelli} relaciona a rapidez ao deslocamento sem exigir o tempo de percurso. Esta última relação permanece válida inclusive quando uma componente da velocidade se anula. Além de evitar fórmulas distintas para cada eixo, essa forma permite estudar diretamente o lançamento de projéteis.
 \section{Lançamento oblíquo}
 Consideremos um projétil lançado de $(x_0,h)$ com rapidez inicial $v_0>0$ e ângulo $\theta$ medido em relação ao eixo horizontal positivo. Desprezamos a resistência do ar e adotamos um campo gravitacional uniforme, com $g>0$~\cite{openstax}. A decomposição da velocidade inicial e da aceleração nos eixos cartesianos é dada por
 \begin{equation}
