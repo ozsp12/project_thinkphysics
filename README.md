@@ -49,6 +49,8 @@ repositório para permitir a continuidade entre conversas.
 
 - [Episódio 1 — Cinemática](ep_01/README.md): trajetórias, vetores, mudanças de base, rotações, simetrias e lançamento oblíquo. [Vídeo](https://www.youtube.com/watch?v=551tcEoG5xI) · [Nota de aula (PDF)](ep_01/cinematica.pdf) · [Fonte LaTeX](ep_01/cinematica.tex).
 
+- [Episódio 2 — O princípio da equivalência de Einstein na prova de Física do ITA](ep_02/README.md): lançamento de projétil, queda livre, movimento relativo e efeitos de maré. [Vídeo](https://www.youtube.com/watch?v=VrMH3lxVxe0) · [Nota de aula (PDF)](ep_02/Think_Physics_EP02_Principio_da_Equivalencia.pdf) · [Fonte LaTeX](ep_02/Think_Physics_EP02_Principio_da_Equivalencia.tex).
+
 ## Ideias para próximos episódios
 
 O [backlog](backlog/README.md) reúne ideias ainda sem episódio definido.

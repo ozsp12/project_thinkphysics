@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=2.35cm,right=2.35cm,top=2.15cm,bottom=2.15cm,headheight=15pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{17344C}
+\definecolor{gold}{HTML}{9D7131}
+\definecolor{grayline}{HTML}{8D9BA5}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\textsc{Think Physics}}\fancyhead[R]{\small Episódio 02 $\mid$ Mecânica e gravitação}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{1.25em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\ex}{\hat{\vect e}_x}\newcommand{\ey}{\hat{\vect e}_y}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\be}{\begin{align}}\newcommand{\ee}{\end{align}}
+\renewcommand{\figurename}{Figura}\renewcommand{\refname}{Referências}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\begin{center}
+{\color{gold}\small\textsc{Nota de aula $\mid$ Questão 14 do ITA 2026}}\\[10pt]
+{\LARGE\bfseries O princípio da equivalência de Einstein\\[3pt] na prova de Física do ITA}\\[10pt]
+{\large Osvaldo L. Santos-Pereira}\\[4pt]
+Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\\
+{\small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} $\mid$ ORCID \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\end{center}
+\noindent\textbf{Resumo.} A questão 14 da primeira fase do vestibular ITA 2026 permite comparar dois referenciais na descrição de uma colisão em queda livre. Deduzimos a velocidade de lançamento utilizando as equações de movimento, a geometria do movimento relativo e a transformação para um referencial acelerado. O cancelamento da aceleração gravitacional uniforme oferece uma ilustração newtoniana do raciocínio subjacente ao princípio da equivalência.
+
+\noindent\textbf{Palavras-chave:} queda livre; lançamento oblíquo; movimento relativo; princípio da equivalência.
+
+\section{Configuração do problema}
+A questão original \cite{ita} apresenta uma esfera que parte do repouso, a uma altura $H$ do solo, e um projétil lançado simultaneamente de uma altura $h$, a uma distância horizontal $D$ da esfera. A colisão deve ocorrer exatamente ao nível do solo. Desprezam-se a resistência do ar e as variações da gravidade. A incógnita solicitada é o módulo $v$ da velocidade inicial do projétil; determinaremos também sua direção.
+
+Escolhemos o solo como origem vertical e o ponto de lançamento como origem horizontal. Para $D>0$, $H>0$, $h\geq0$ e $g>0$, os pontos relevantes são
+\begin{align}
+ A=(0,h),\quad B=(D,H),\quad C=(D,0),\qquad \vect g=-g\ey.\label{eq:points}
+\end{align}
+Nas figuras adotamos $0<h<H$, apenas para ilustrar um lançamento ascendente. A dedução não exige essa desigualdade.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,>=Latex, font=\small]
+\draw[->,grayline] (-.15,0)--(7.0,0) node[right]{$x$};
+\draw[->,grayline] (0,-.12)--(0,3.9) node[above]{$y$};
+\fill[grayline!16] (-.17,0) rectangle (7,-.13);
+\draw[grayline,densely dashed] (0,1)--(6,3.3);
+\draw[gold,very thick,->] (6,3.3)--(6,0.06);
+\draw[navy,very thick,domain=0:6,samples=81] plot(\x,{1+2.3*(\x/6)-3.3*(\x/6)^2});
+\draw[navy,thick,->] (0,1)--(1.4,1.5367) node[above]{$\vect v$};
+\draw[grayline,dashed] (0,1)--(.85,1);\draw[navy] (.65,1) arc (0:20.97:.65);\node[navy] at (1.01,1.16){$\theta$};
+\foreach \x/\y/\p/\pos in {0/1/A/left,6/3.3/B/above right,6/0/C/below right}
+ {\fill[navy] (\x,\y) circle (2.4pt) node[\pos]{$\p$};}
+\draw[grayline,<->] (-.55,0)--(-.55,1) node[midway,left]{$h$};
+\draw[grayline,<->] (6.55,0)--(6.55,3.3) node[midway,right]{$H$};
+\draw[grayline,<->] (0,-.47)--(6,-.47) node[midway,fill=white]{$D$};
+\node[navy] at (3.5,1.50) {projétil};
+\node[gold,right] at (6,2.2) {esfera};
+\draw[->,thick] (4.9,3.45)--(4.9,2.8) node[right]{$\vect g$};
+\end{tikzpicture}
+\caption{Movimentos no referencial terrestre. A reta tracejada é a direção de lançamento; ambas as trajetórias terminam em $C$. As dimensões são ilustrativas, mas a curva satisfaz as equações do problema.}\label{fig:earth}
+\end{figure}
+
+\clearpage
+\section{Solução pelas equações da cinemática}
+Em um campo gravitacional uniforme, todos os corpos livres têm a mesma aceleração. A segunda lei de Newton e a integração temporal das equações de movimento fornecem \cite{openstax,goldstein}
+\begin{subequations}\label{eq:kin}
+\begin{align}
+ \dot{\vect v}(t)&=\vect g,\label{eq:acc}\\
+ \vect v(t)&=\vect v(0)+\vect g t,\label{eq:vel}\\
+ \vect r(t)&=\vect r(0)+\vect v(0)t+\frac12\vect g t^2.\label{eq:pos}
+\end{align}
+\end{subequations}
+Medimos o tempo a partir do instante em que a esfera é abandonada e o projétil é lançado. A velocidade inicial do projétil possui componentes $v_x=v\cos\theta$ e $v_y=v\sin\theta$. Como a esfera parte do repouso, a Eq.~\eqref{eq:pos} fornece
+\begin{subequations}\label{eq:components}
+\begin{equation}
+ x_B(t)=D,\qquad y_B(t)=H-\tfrac12gt^2.\label{eq:sphere}
+\end{equation}
+Para o projétil, a velocidade horizontal é constante e a vertical varia com a gravidade:
+\begin{equation}
+ x_A(t)=v_xt,\qquad y_A(t)=h+v_yt-\tfrac12gt^2.\label{eq:projectile}
+\end{equation}
+\end{subequations}
+Quando a esfera atinge o solo, $y_B(T)=0$. A raiz positiva da equação quadrática é
+\begin{align}
+ H-\tfrac12gT^2=0
+ \quad\Longrightarrow\quad T=\sqrt{\frac{2H}{g}}.\label{eq:time}
+\end{align}
+Para que o encontro ocorra em $C$, impomos $x_A(T)=D$ e $y_A(T)=0$. A condição horizontal determina $v_x$; na vertical, substituímos $gT^2/2=H$, conforme a Eq.~\eqref{eq:time}:
+\begin{subequations}\label{eq:velcomp}
+\begin{equation}
+ v_xT=D\quad\Longrightarrow\quad v_x=\frac{D}{T},\label{eq:vx}
+\end{equation}
+\begin{equation}
+ h+v_yT-\tfrac12gT^2=0\quad\Longrightarrow\quad v_y=\frac{H-h}{T}.\label{eq:vy}
+\end{equation}
+\end{subequations}
+O quadrado do módulo da velocidade é a soma dos quadrados das componentes:
+\begin{subequations}\label{eq:answer}
+\begin{equation}
+ v^2=v_x^2+v_y^2=\frac{D^2+(H-h)^2}{T^2}.\label{eq:square}
+\end{equation}
+Substituímos $T$ pela Eq.~\eqref{eq:time} e extraímos a raiz positiva:
+\begin{equation}
+ v=\sqrt{\frac{g}{2H}\left[D^2+(H-h)^2\right]}.\label{eq:speed}
+\end{equation}
+A Eq.~\eqref{eq:speed} corresponde à alternativa \textbf{A} do gabarito oficial \cite{gabarito}. Para determinar a direção de lançamento, calculamos a razão $v_y/v_x=\tan\theta$:
+\begin{equation}
+ \theta=\arctan\left(\frac{H-h}{D}\right).\label{eq:angle}
+\end{equation}
+\end{subequations}
+O ângulo da Eq.~\eqref{eq:angle} é o da reta $AB$. A gravidade determina o tempo de queda e a rapidez, mas não a direção inicial.
+
+\subsection{A trajetória espacial}
+Eliminando o tempo da Eq.~\eqref{eq:projectile} por meio de $t=x/v_x$ e utilizando a Eq.~\eqref{eq:velcomp}, obtemos
+\begin{align}
+ y_A(x)&=h+\frac{H-h}{D}x-\frac{H}{D^2}x^2.\label{eq:parabola}
+\end{align}
+A Eq.~\eqref{eq:parabola} descreve a parábola da Fig.~\ref{fig:earth}: passa por $A$ e $C$ e tem inclinação inicial $(H-h)/D$, exatamente a inclinação do segmento $AB$.
+
+\clearpage
+\section{O ápice e a assimetria da trajetória}
+A componente vertical da velocidade varia com o tempo, enquanto a horizontal é constante. Isso explica a falta de simetria do trecho de parábola compreendido entre o lançamento elevado e o encontro no solo.
+
+Para $H>h$, o projétil começa subindo. A altura máxima é atingida quando sua velocidade vertical instantânea $v_y-gt$ se anula. Usando as Eqs.~\eqref{eq:time} e \eqref{eq:vy}, obtemos o instante do ápice:
+\begin{subequations}\label{eq:apex}
+\begin{equation}
+ t_{\max}=\frac{v_y}{g}=\frac{H-h}{2H}T.\label{eq:tmax}
+\end{equation}
+Como o movimento horizontal é uniforme, a abscissa do vértice é $v_xt_{\max}$; portanto,
+\begin{equation}
+ x_{\max}=\frac{D(H-h)}{2H}.\label{eq:xmax}
+\end{equation}
+Para determinar a altura, avaliamos $y_A(t)$ da Eq.~\eqref{eq:projectile} em $t_{\max}$ e simplificamos:
+\begin{equation}
+ y_{\max}=h+\frac{v_y^2}{2g}=h+\frac{(H-h)^2}{4H}.\label{eq:ymax}
+\end{equation}
+\end{subequations}
+Se $h>0$, então $x_{\max}<D/2$. O vértice ocorre no ponto médio horizontal somente no caso $h=0$, quando as alturas de lançamento e chegada são iguais. Se $H=h$, o lançamento é horizontal; se $H<h$, a velocidade vertical inicial é negativa e o movimento já começa descendente.
+
+Uma observação importante é que a altura da esfera não coincide com a altura do projétil quando este atinge seu ápice. Subtraindo as funções horárias da Eq.~\eqref{eq:components}, encontramos
+\begin{align}
+ y_B(t)-y_A(t)&=H-h-v_yt=(H-h)\left(1-\frac{t}{T}\right).\label{eq:heightgap}
+\end{align}
+Para $H>h$ e $0\leq t<T$, a diferença é positiva; as alturas coincidem em $T$. No ápice, a velocidade vertical da esfera é $-gt_{\max}$, e a do projétil é nula.
+A Fig.~\ref{fig:time} representa $y_B/H=1-u^2$ e $y_A/H=q+(1-q)u-u^2$, em que $u=t/T$ e $q=h/H$. As duas curvas têm a mesma concavidade.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=8.4cm,y=4.65cm,>=Latex,font=\small]
+\draw[->,grayline] (-.03,0)--(1.10,0) node[right]{$t/T$};
+\draw[->,grayline] (0,-.035)--(0,1.13) node[above]{$y/H$};
+\foreach \x in {0,.25,.5,.75,1}{
+\draw[grayline] (\x,0)--(\x,-.02);}
+\node[below] at (0,0){$0$};\node[below] at (.25,0){$1/4$};\node[below] at (.5,0){$1/2$};\node[below] at (.75,0){$3/4$};\node[below] at (1,0){$1$};
+\draw[grayline] (0,1)--(-.015,1) node[left]{$1$};
+\draw[grayline] (0,.30)--(-.015,.30) node[left]{$h/H$};
+\draw[gold,very thick,domain=0:1,samples=80] plot(\x,{1-\x^2});
+\draw[navy,very thick,domain=0:1,samples=80] plot(\x,{.30+.70*\x-\x^2});
+\draw[grayline,densely dashed] (.35,0)--(.35,.8775);
+\fill[navy] (.35,.4225) circle (2pt) node[above right]{ápice};
+\fill[gold] (.35,.8775) circle (2pt);
+\draw[<->,grayline] (.35,.44)--(.35,.86) node[midway,left]{$\Delta y$};
+\node[gold,anchor=west] at (.47,.85) {esfera};
+\node[navy,anchor=west] at (.43,.32) {projétil};
+
+\fill[navy] (1,0) circle (2.2pt);
+\end{tikzpicture}
+\caption{Funções horárias para $h/H=0{,}30$. No ápice do projétil ($t/T=0{,}35$), as alturas normalizadas são $0{,}4225$ e $0{,}8775$ para o projétil e a esfera, respectivamente. As curvas coincidem em $t/T=1$, quando ambos atingem o solo.}\label{fig:time}
+\end{figure}
+Os gráficos representam alturas versus tempo, não trajetórias espaciais. A inclinação é proporcional à velocidade vertical, nula inicialmente para a esfera e no ápice para o projétil.
+
+\clearpage
+\section{Solução geométrica no referencial da esfera}
+É possível obter o resultado da Eq.~\eqref{eq:speed} sem resolver separadamente as componentes horizontal e vertical. Para isso, escolhemos um observador solidário à esfera em queda livre, com eixos paralelos aos terrestres. A esfera permanece em repouso nesse referencial. Como a aceleração gravitacional de ambos os corpos é idêntica, o projétil move-se com velocidade relativa constante (demonstração na Seção~\ref{sec:vector}).
+
+Inicialmente, o projétil está $D$ à esquerda e $H-h$ abaixo da esfera, que constitui a origem móvel. Na colisão, ele coincide com essa origem. O deslocamento relativo é a hipotenusa do triângulo retângulo definido pelas duas componentes. Pelo teorema de Pitágoras,
+\begin{equation}
+ \ell^2=D^2+(H-h)^2.\label{eq:pythagoras}
+\end{equation}
+Como a esfera parte do repouso, a velocidade relativa inicial é a própria velocidade $\vect v$ de lançamento. O movimento relativo é uniforme e, por isso, a distância percorrida durante o intervalo $T$ é
+\begin{equation}
+ \ell=vT.\label{eq:distance}
+\end{equation}
+A transformação newtoniana preserva o intervalo $T$ da Eq.~\eqref{eq:time}. Substituindo a Eq.~\eqref{eq:distance} na Eq.~\eqref{eq:pythagoras}, recuperamos a Eq.~\eqref{eq:speed}.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex,font=\small]
+% Referencial terrestre
+\begin{scope}
+\node[navy,font=\small\bfseries] at (2.4,3.65) {I. Referencial terrestre};
+\coordinate (A) at (0,.9);\coordinate (B) at (4.9,3);\coordinate (C) at (4.9,0);
+\fill[grayline!16] (-.25,-.12) rectangle (5.15,0);
+\draw[->,grayline] (-.20,0)--(5.45,0) node[right]{$x$};
+\draw[->,grayline] (0,-.1)--(0,3.28) node[above]{$y$};
+\draw[grayline,dashed] (A)--(B);
+\draw[gold,very thick,->] (B)--(4.9,.08);
+\draw[navy,very thick,domain=0:4.9,samples=80] plot(\x,{.9+2.1*(\x/4.9)-3*(\x/4.9)^2});
+\draw[navy,thick,->] (A)--(1.24,1.4314) node[above]{$\vect v$};
+\draw[grayline,dashed] (A)--(.8,.9);
+\draw[navy] (.55,.9) arc (0:23.20:.55);
+\node[navy] at (.79,1.05){$\theta$};
+\node[navy] at (2.8,1.34){projétil};
+\node[gold,anchor=east] at (4.83,2.35){esfera};
+\fill[navy] (A) circle(2.2pt) node[left]{$A$};
+\fill[gold] (B) circle(2.6pt) node[above right]{$B$};
+\fill[navy] (C) circle(2.3pt) node[below right]{$C$};
+\draw[grayline,<->] (-.44,0)--(-.44,.9) node[midway,left]{$h$};
+\draw[grayline,<->] (5.35,.10)--(5.35,3) node[midway,right]{$H$};
+\draw[grayline,<->] (0,-.45)--(4.9,-.45) node[midway,fill=white]{$D$};
+\draw[->,thick] (3.35,2.88)--(3.35,2.26) node[below]{$\vect g$};
+\end{scope}
+% A representação vertical é refletida; não há inversão física do movimento.
+\begin{scope}[shift={(7.3,0)}]
+\node[navy,font=\small\bfseries] at (2.4,3.65) {II. Referencial em queda livre};
+\node[grayline,font=\footnotesize] at (2.4,3.32) {eixo vertical invertido};
+\coordinate (A) at (0,2.1);\coordinate (K) at (4.9,2.1);\coordinate (B) at (4.9,0);
+\fill[navy!5] (A)--(K)--(B)--cycle;
+\draw[grayline,dashed,thick] (A)--(K)--(B);
+\draw[navy,very thick,->] (A)--(B) node[midway,below left]{$\ell=vT$};
+\draw[grayline] (4.68,2.1)--(4.68,1.88)--(4.9,1.88);
+\draw[navy] (.63,2.1) arc (0:-23.2:.63);
+\node[navy] at (.92,1.93){$\theta$};
+\foreach \f in {.25,.50,.75}{\fill[navy] ($(A)!\f!(B)$) circle(1.6pt);}
+\fill[navy] (A) circle(2.3pt) node[above left]{$A'$};
+\draw[grayline,<->] (0,2.47)--(4.9,2.47) node[midway,fill=white]{$D$};
+\draw[grayline,<->] (5.30,.08)--(5.30,2.1) node[midway,right]{$H-h$};
+\draw[->,grayline] (4.9,0)--(5.63,0) node[right]{$x'$};
+\draw[->,grayline] (4.9,2.1)--(4.9,2.86) node[above right]{$z'$};
+\fill[gold] (B) circle(3pt) node[below left]{$B'=O'$};
+\node[grayline,font=\footnotesize] at (2.45,-.45) {$\vect a_{\mathrm{rel}}=\vect 0$};
+\end{scope}
+\draw[grayline!35] (6.45,-.63)--(6.45,3.93);
+\end{tikzpicture}
+\caption{O mesmo movimento em dois referenciais: à esquerda, o projétil descreve uma parábola e a esfera cai; à direita, a esfera está em repouso e o projétil descreve uma reta. A reflexão vertical ($z'=-y'$) reproduz o triângulo descendente do vídeo.}\label{fig:relative}
+\end{figure}
+A solução geométrica não significa que a gravidade foi fisicamente removida. A aceleração comum aos dois corpos desaparece da descrição de sua separação, mas o solo não está em repouso nesse referencial. Para o observador que acompanha a esfera, o solo sobe com aceleração de módulo $g$; sua coordenada vertical é $-H+gt^2/2$. O encontro do solo com a origem ocorre em $T$, mostrando que a gravidade continua determinando o intervalo disponível para a colisão.
+
+\subsection{Verificação pelo ângulo}
+A geometria da Fig.~\ref{fig:relative} também fornece a razão
+\begin{align}
+ \tan\theta=\frac{H-h}{D},\label{eq:tan}
+\end{align}
+reproduzindo a Eq.~\eqref{eq:angle}. A direção do lançamento garante que a reta passe pela esfera no referencial móvel; o módulo da velocidade fixa o instante do encontro. Uma rapidez maior na mesma direção produziria uma colisão anterior, enquanto uma menor não permitiria o encontro antes que a esfera alcançasse o solo. Resta demonstrar por que a trajetória relativa é retilínea.
+
+\clearpage
+\section{Demonstração vetorial}\label{sec:vector}
+No vídeo, o vetor de aproximação foi definido como a posição da esfera menos a posição do projétil. Essa convenção é conveniente porque o vetor aponta do projétil para a esfera. A prova seguinte mostra que o movimento relativo é retilíneo e uniforme, independentemente da intensidade da aceleração comum.
+
+As equações vetoriais para os corpos são, pela Eq.~\eqref{eq:pos},
+\begin{subequations}\label{eq:vectorpos}
+\begin{align}
+ \vect r_A(t)&=h\ey+\vect v t+\tfrac12\vect g t^2,\label{eq:vA}\\
+ \vect r_B(t)&=D\ex+H\ey+\tfrac12\vect g t^2.\label{eq:vB}
+\end{align}
+\end{subequations}
+Definimos o vetor de aproximação $\vect R(t)\equiv\vect r_B(t)-\vect r_A(t)$. Ao subtrair as Eqs.~\eqref{eq:vectorpos}, os dois termos quadráticos, iguais por hipótese, se cancelam. Resta apenas a separação inicial $\vect R(0)=D\ex+(H-h)\ey$ menos o deslocamento devido à velocidade inicial:
+\begin{equation}
+ \vect R(t)=D\ex+(H-h)\ey-\vect v t=\vect R(0)-\vect v t.\label{eq:R}
+\end{equation}
+Derivamos a Eq.~\eqref{eq:R} em relação ao tempo e obtemos a velocidade relativa, que é constante. Derivando-a novamente, segue que a aceleração relativa é nula:
+\begin{equation}
+ \dot{\vect R}(t)=-\vect v\quad\Longrightarrow\quad\ddot{\vect R}(t)=\vect 0.\label{eq:Rderivatives}
+\end{equation}
+A Eq.~\eqref{eq:Rderivatives} prova que o movimento relativo é retilíneo e uniforme. Como a origem do sistema móvel é a esfera, a posição do projétil nesse sistema é $\vect r'_A=-\vect R$ e sua velocidade relativa é $\vect v$. A velocidade inicial do projétil em relação ao solo coincide com a velocidade relativa inicial porque a esfera parte do repouso.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1.55cm,>=Latex,font=\small]
+\draw[->,grayline] (0,0)--(6.8,0) node[right]{$x$};
+\draw[->,grayline] (0,0)--(0,3.75) node[above]{$y$};
+\draw[navy,thick,domain=0:6,samples=80] plot(\x,{1+2.3*(\x/6)-3.3*(\x/6)^2});
+\draw[gold,dashed,thick] (6,3.3)--(6,0);
+\coordinate (P) at (1.5,1.36875);\coordinate (S) at (6,3.09375);
+\draw[navy,->,thick] (0,0)--(P);\node[navy] at (.55,.84) {$\vect r_A(t)$};
+\draw[gold,->,thick] (0,0)--(S) node[pos=.62,below right]{$\vect r_B(t)$};
+\draw[->,very thick,grayline] (P)--(S) node[midway,above left]{$\vect R(t)$};
+\fill[navy] (P) circle(2.5pt) node[below right]{$A(t)$};
+\fill[gold] (S) circle(2.5pt) node[right]{$B(t)$};
+\node[grayline,below left] at (0,0){$O$};
+\end{tikzpicture}
+\caption{Vetor de aproximação entre as posições simultâneas dos corpos, ilustrado para $t=0{,}25T$. O segmento liga os corpos no mesmo instante.}\label{fig:vectors}
+\end{figure}
+O vetor da Fig.~\ref{fig:vectors} representa a separação dos corpos em um mesmo instante. Sua evolução depende apenas das condições iniciais, e não da aceleração comum. No instante da colisão, o vetor de aproximação deve se anular: $\vect R(T)=\vect 0$. Isolando $\vect v$ na Eq.~\eqref{eq:R} e substituindo o tempo de queda,
+\begin{align}
+ \vect v&=\frac{\vect R(0)}{T}=\sqrt{\frac{g}{2H}}\left[D\ex+(H-h)\ey\right].\label{eq:finalvector}
+\end{align}
+A norma da Eq.~\eqref{eq:finalvector} é a Eq.~\eqref{eq:speed}. A prova vetorial estabelece, em particular, por que mirar na posição inicial da esfera é a condição necessária para o encontro.
+
+\clearpage
+\section{O princípio da equivalência}
+O cancelamento da gravidade neste problema é uma manifestação elementar da relação entre gravitação e aceleração de um referencial. A conexão com Einstein exige distinguir o resultado newtoniano, exato sob as hipóteses adotadas, da formulação relativística local \cite{poessel}.
+
+Considere um sistema de eixos não rotativos cuja origem tem posição $\vect X(t)$ no referencial terrestre. Se $\vect r'=\vect r-\vect X(t)$, então
+\begin{align}
+ \ddot{\vect r}'&=\ddot{\vect r}-\ddot{\vect X}
+ =\vect g-\vect a_{\rm ref}.\label{eq:transformation}
+\end{align}
+Escolhendo $\vect a_{\rm ref}=\vect g$, como ocorre para a origem solidária à esfera, temos $\ddot{\vect r}'=\vect 0$. O termo inercial vale $\vect a_{\rm in}=-\vect a_{\rm ref}$. Tomando as normas na condição de cancelamento, segue que
+\begin{equation}
+ \vect a_{\rm in}+\vect g=\vect 0\quad\Longrightarrow\quad a_{\rm in}=g.\label{eq:equivalence}
+\end{equation}
+A Eq.~\eqref{eq:equivalence} estabelece a igualdade dos módulos das acelerações, mas seus sentidos vetoriais são opostos.
+
+Na mecânica newtoniana, $m_i\ddot{\vect r}=m_g\vect g$, com massas inercial $m_i$ e gravitacional passiva $m_g$. A universalidade da queda livre implica que a razão $m_g/m_i$ seja comum a todos os corpos de teste, convencionalmente normalizada à unidade. A aceleração, portanto, independe de sua composição e massa: é o conteúdo do princípio da equivalência fraco.
+
+Na Relatividade Geral, o princípio da equivalência de Einstein é mais abrangente: em um referencial local em queda livre, os experimentos não gravitacionais obedecem às leis da Relatividade Especial. Em regiões extensas, porém, dois corpos livres podem possuir acelerações diferentes. Para explicar essa diferença, consideremos $\vect g$ como função da posição. Usando $\vect r_B=\vect r_A+\vect R$, expandimos $\vect g(\vect r_B)$ em torno de $\vect r_A$ à primeira ordem em $\vect R$. Obtemos a aceleração relativa:
+\begin{equation}
+ \ddot{\vect R}=\vect g(\vect r_B)-\vect g(\vect r_A)
+ \simeq \left[\nabla\vect g(\vect r_A)\right]\vect R.\label{eq:tidal}
+\end{equation}
+O símbolo $\nabla\vect g$ representa a matriz jacobiana do campo, com elementos $\partial g_i/\partial x_j$. A Eq.~\eqref{eq:tidal} é a aproximação linear da aceleração de maré: dois corpos separados podem convergir ou divergir, dependendo da direção de $\vect R$ e do gradiente gravitacional. Se o campo for uniforme, essa matriz se anula e recuperamos a Eq.~\eqref{eq:Rderivatives}. Em Relatividade Geral, os efeitos de maré são descritos pela curvatura do espaço-tempo.
+
+\section{Considerações finais}
+A parábola no referencial terrestre e a reta no referencial da esfera descrevem a mesma colisão. O teorema de Pitágoras é aplicável porque a aceleração relativa se anula, e não porque a gravidade foi fisicamente desligada. A escolha do referencial revela a estrutura física do problema.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ita} Instituto Tecnológico de Aeronáutica. \textit{Vestibular 2026: 1\textsuperscript{a} fase}, questão 14, p.~5. \url{https://vestibular.ita.br/provas/2026_fase1.pdf}.
+\bibitem{openstax} Ling, S. J.; Sanny, J.; Moebs, W. \textit{University Physics}, v.~1. OpenStax, 2016. Cap.~4. \url{https://openstax.org/details/books/university-physics-volume-1}.
+\bibitem{goldstein} Goldstein, H.; Poole, C.; Safko, J. \textit{Classical Mechanics}. 3rd ed. Addison-Wesley, 2002.
+\bibitem{gabarito} Instituto Tecnológico de Aeronáutica. \textit{Vestibular 2026: gabarito}. \url{https://www.vestibular.ita.br/provas/gabarito_2026.pdf}.
+\bibitem{poessel} Pössel, M. The elevator, the rocket, and gravity: the equivalence principle. \textit{Einstein Online}, v.~1, 2005, 01-1009. \url{https://www.einstein-online.info/en/spotlight/equivalence_principle/}.
+\end{thebibliography}
+\end{document}
