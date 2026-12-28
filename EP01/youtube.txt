@@ -29,6 +29,6 @@ Episódio:
 https://www.youtube.com/watch?v=551tcEoG5xI
 
 Nota de aula e materiais:
-https://github.com/ozsp12/project_thinkphysics/tree/main/ep_01
+https://github.com/ozsp12/project_thinkphysics/tree/main/EP01
 
 Por Osvaldo L. Santos-Pereira, PhD em Física.

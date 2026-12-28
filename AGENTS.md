@@ -31,7 +31,7 @@ As instruções atuais do autor prevalecem sobre estas convenções.
 
 ## Arquivos e manutenção
 
-- Mantenha a estrutura do Think Math: ep_NN/, backlog/ e docs/.
+- Mantenha a estrutura do projeto: EPNN/, backlog/ e docs/.
 - Crie pastas de episódios apenas quando houver conteúdo definido.
 - Preserve fontes originais e nomes estáveis; o Git registra revisões.
 - Cada README de episódio deve descrever seus arquivos, estado e pendências.

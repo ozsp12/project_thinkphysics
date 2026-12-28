@@ -22,50 +22,16 @@ Este repositório reúne as pautas, os registros e as aulas escritas da série.
 O projeto segue a mesma dinâmica do
 [Think Math](https://github.com/ozsp12/project_thinkmath), adaptada à física.
 
-## Como cada aula é construída
-
-Cada episódio começa em uma conversa própria, na qual discutimos as ideias e
-preparamos uma pauta flexível. Depois da gravação e da publicação no YouTube,
-a pauta, o PDF das anotações e a transcrição fundamentam uma aula autônoma,
-com desenvolvimento dos argumentos, figuras, referências e revisão física
-e matemática. A entrega inclui o PDF e suas fontes LaTeX.
-
-Todas as aulas usarão o mesmo template, a ser fornecido pelo autor, com
-referência editorial semelhante à de Advanced Mechanics. Seu recebimento
-está [registrado como pendente](templates/README.md).
-
-O [fluxo editorial](docs/fluxo_editorial.md) descreve as etapas e os critérios
-de revisão. A [skill do projeto](skills/think-physics/SKILL.md) orienta a
-execução dessas tarefas por assistentes.
-
-## Coordenação
-
-O chat **Master** concentra as diretrizes, a organização do repositório e as
-decisões gerais. Cada episódio tem seu próprio chat para discussão da pauta
-e desenvolvimento da aula. As decisões relevantes ficam registradas no
-repositório para permitir a continuidade entre conversas.
-
 ## Episódios
 
-- [Episódio 1 — Cinemática](ep_01/README.md): trajetórias, vetores, mudanças de base, rotações, simetrias e lançamento oblíquo. [Vídeo](https://www.youtube.com/watch?v=551tcEoG5xI) · [Nota de aula (PDF)](ep_01/cinematica.pdf) · [Fonte LaTeX](ep_01/cinematica.tex).
+- [Episódio 1 — Cinemática](EP01/README.md): trajetórias, vetores, mudanças de base, rotações, simetrias e lançamento oblíquo. [Vídeo](https://www.youtube.com/watch?v=551tcEoG5xI) · [Nota de aula (PDF)](EP01/cinematica.pdf) · [Fonte LaTeX](EP01/cinematica.tex).
 
-- [Episódio 2 — O princípio da equivalência de Einstein na prova de Física do ITA](ep_02/README.md): lançamento de projétil, queda livre, movimento relativo e efeitos de maré. [Vídeo](https://www.youtube.com/watch?v=VrMH3lxVxe0) · [Nota de aula (PDF)](ep_02/Think_Physics_EP02_Principio_da_Equivalencia.pdf) · [Fonte LaTeX](ep_02/Think_Physics_EP02_Principio_da_Equivalencia.tex).
+- [Episódio 2 — O princípio da equivalência de Einstein na prova de Física do ITA](EP02/README.md): lançamento de projétil, queda livre, movimento relativo e efeitos de maré. [Vídeo](https://www.youtube.com/watch?v=VrMH3lxVxe0) · [Nota de aula (PDF)](EP02/Think_Physics_EP02_Principio_da_Equivalencia.pdf) · [Fonte LaTeX](EP02/Think_Physics_EP02_Principio_da_Equivalencia.tex).
 
 ## Ideias para próximos episódios
 
 O [backlog](backlog/README.md) reúne ideias ainda sem episódio definido.
 Os temas serão escolhidos conforme as discussões com o autor.
-
-## Organização
-
-| Caminho | Conteúdo |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Orientações gerais para trabalhar no repositório. |
-| [docs/fluxo_editorial.md](docs/fluxo_editorial.md) | Dinâmica de produção e revisão. |
-| [skills/think-physics/SKILL.md](skills/think-physics/SKILL.md) | Procedimento reutilizável do projeto. |
-| [templates/](templates/README.md) | Local do template comum e instruções de uso. |
-| [backlog/](backlog/README.md) | Perguntas e materiais preparatórios. |
-| `ep_NN/` | Pasta criada quando houver um episódio definido. |
 
 ## Sobre o autor
 

@@ -122,7 +122,7 @@ do YouTube.
 
 ## Organização do repositório
 
-Manter a estrutura existente, com uma pasta por episódio: ep_01/, ep_02/ e assim por
+Manter a estrutura existente, com uma pasta por episódio: EP01/, EP02/ e assim por
 diante. Ideias sem episódio definido permanecem em backlog/. Uma ideia do backlog
 pode originar mais de uma aula; ela só recebe número quando houver definição do
 episódio.
@@ -134,17 +134,17 @@ episódio.
 | templates/ | Template comum a ser fornecido pelo autor. |
 | AGENTS.md | Orientações para assistentes que trabalham no repositório. |
 | docs/fluxo_editorial.md | Procedimento de produção e critérios editoriais. |
-| ep_NN/README.md | Apresentação da aula e links para vídeo, PDF, fontes e materiais complementares. |
-| ep_NN/nome_do_tema.pdf | Aula pronta para leitura. |
-| ep_NN/nome_do_tema.tex | Fonte principal da aula. |
-| ep_NN/pauta.md | Pergunta inicial e caminhos possíveis. |
-| ep_NN/anotacoes.pdf | Anotações originais do autor. |
-| ep_NN/transcricao.txt | Transcrição original, com tempos quando disponíveis. |
-| ep_NN/referencias.bib | Bibliografia, quando necessária. |
-| ep_NN/figuras/ | Figuras externas necessárias à compilação, quando houver. |
-| ep_NN/youtube.txt | Título final, descrição e capítulos. |
-| ep_NN/tags.txt | Tags separadas por vírgulas. |
-| ep_NN/thumbnail.png ou .jpg | Thumbnail final do episódio. |
+| EPNN/README.md | Apresentação da aula e links para vídeo, PDF, fontes e materiais complementares. |
+| EPNN/nome_do_tema.pdf | Aula pronta para leitura. |
+| EPNN/nome_do_tema.tex | Fonte principal da aula. |
+| EPNN/pauta.md | Pergunta inicial e caminhos possíveis. |
+| EPNN/anotacoes.pdf | Anotações originais do autor. |
+| EPNN/transcricao.txt | Transcrição original, com tempos quando disponíveis. |
+| EPNN/referencias.bib | Bibliografia, quando necessária. |
+| EPNN/figuras/ | Figuras externas necessárias à compilação, quando houver. |
+| EPNN/youtube.txt | Título final, descrição e capítulos. |
+| EPNN/tags.txt | Tags separadas por vírgulas. |
+| EPNN/thumbnail.png ou .jpg | Thumbnail final do episódio. |
 | backlog/ | Ideias e materiais preparatórios. |
 
 Preservar os nomes dos arquivos originais recebidos; os nomes da tabela são

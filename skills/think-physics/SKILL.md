@@ -46,7 +46,7 @@ Usar arquivos atuais; não presumir conhecimento de chats inacessíveis.
 
 ## Manter o repositório
 
-Usar ep_NN/ para episódios definidos e backlog/ para ideias sem numeração.
+Usar EPNN/ para episódios definidos e backlog/ para ideias sem numeração.
 Criar somente arquivos com conteúdo real. Preservar originais, nomes estáveis
 e links publicados. Consultar a tabela de arquivos no fluxo editorial.
 Registrar a revisão do template usada em cada aula.
